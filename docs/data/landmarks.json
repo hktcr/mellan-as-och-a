@@ -1,0 +1,11 @@
+[
+{"name":"Tomarps kungsgård","lon":13.0610800044,"lat":56.1492300202,"source":"https://www.sfv.se/vara-fastigheter/sverige/skane-lan/tomarps-kungsgard","description":"Historisk kungsgård och kulturlandskap","dx":-500,"dy":650},
+{"name":"Skäralid","lon":13.25253278,"lat":56.03971972,"source":"https://www.sverigesnationalparker.se/sv/upptack-nationalparkerna/soderasens-nationalpark/besok-parken/hitta-hit","description":"Nationalparkens entré, ravinen och skogarna","dx":700,"dy":-450},
+{"name":"Bonnarps hed","lon":13.1861,"lat":56.0828,"source":"https://geodata.naturvardsverket.se/handlingar/rest/dokument/254638#page=6","description":"Betespräglad hed och Natura 2000-område (mittpunkt)","dx":-400,"dy":1100},
+{"name":"Klöva hallar","lon":13.106917,"lat":56.093250,"source":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/klippan-svalov-astorp/klova-hallar.html","description":"Ravinens naturreservat (besökspunkt)","dx":-220,"dy":-450},
+{"name":"Kalvahagen","lon":12.961667,"lat":56.129026,"source":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/astorp/kalvahagen.html","description":"Åsens nordvästra slut (besökspunkt)","dx":800,"dy":-600},
+{"name":"Herrevadskloster","lon":13.248972,"lat":56.089194,"source":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/klippan/herrevadskloster-naturreservat.html","description":"Reservatets Nybodamm i det historiska klosterlandskapet","dx":650,"dy":800},
+{"name":"Hallabäckens dalgång","lon":13.019806,"lat":56.066861,"source":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/bjuv-svalov/hallabackens-dalgang.html","description":"Naturreservatets nordvästra besökspunkt","dx":500,"dy":-700},
+{"name":"Klåveröd","lon":13.181,"lat":56.034111,"source":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/svalov/klaverod","description":"Klåveröds damm och friluftsområde","dx":-800,"dy":-550},
+{"name":"Traneröds mosse","lon":13.182361,"lat":56.044083,"source":"https://www.lansstyrelsen.se/skane/besoksmal/naturreservat/klippan-svalov/tranerods-mosse-grindhus-och-lilla-klaverod.html","description":"Högmosse (besökspunkt)","dx":-700,"dy":650}
+]

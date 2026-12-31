@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#203c31"><meta name="description" content="Fältkarta för Mellan ås och å, fågelåret 2027. Kontrollera din aktuella GPS-position mot projektområdet.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<title>Fältkartan · Mellan ås och å</title>
+</head>
+<body>
+<header class="masthead">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M5 32 17 13 24 24 31 16 43 33" fill="none" stroke="#d7e6d2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 38c10-4 16 3 26-2 4-2 7-2 12-1" fill="none" stroke="#84bfd6" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#edc871"/></svg><div><div class="brand-kicker">FÅGELÅRET 2027</div><div class="brand-title">Mellan ås och å</div></div></div>
+ <button type="button" class="icon-btn info-btn" id="openInfo" aria-label="Information och installation" title="Information och installation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01" stroke-linecap="round"/></svg></button>
+</header>
+<main class="shell">
+<section class="topline"><div><div class="eyebrow">DIN FÄLTKARTA</div><h1>Var är jag?</h1></div><span class="version"><span aria-hidden="true">◉</span> Fastställt område · V1.0</span></section>
+<section class="statuscard" id="statusCard" data-state="idle" role="status" aria-live="polite">
+ <div class="status-icon" id="statusIcon" aria-hidden="true">⌖</div>
+ <div class="status-main"><div class="status-kicker" id="statusKicker">POSITION</div><div class="status-title" id="statusTitle">Redo att hitta dig</div><div id="statusDetail" class="status-detail">Tryck på knappen så kontrollerar vi var du är.</div></div>
+ <div class="status-meta" id="statusMeta" hidden><span id="accuracy"></span><span id="fixAge"></span></div>
+</section>
+<section class="action-area">
+ <button class="gps-btn" id="gps" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span id="gpsLabel">Visa min position</span></button>
+ <div class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> GPS endast när du trycker. Koordinaterna stannar i appen.</div>
+</section>
+<section class="map-card" aria-label="Karta med projektområdet">
+ <div class="map-toolbar"><span class="map-caption"><span class="map-dot"></span> <span id="mapCaption">Hela projektet</span></span><div class="map-view"><button id="whole" type="button" class="mini-btn" aria-label="Visa hela området">Hela området</button><button id="recenter" type="button" class="mini-btn" disabled aria-label="Centrera på senaste position">Min position</button></div></div>
+ <div class="map-viewport" id="mapViewport">
+  <canvas id="map" aria-label="Interaktiv karta: Åsen grön, Ån guld, överlapp mörkgrön, mellanzon lila. Blå prick visar din position efter platsbegäran." role="img"></canvas>
+  <div class="map-loading" id="mapLoading">Läser in kartan…</div>
+  <div class="map-controls"><button id="zoomIn" aria-label="Zooma in" type="button">+</button><button id="zoomOut" aria-label="Zooma ut" type="button">−</button></div>
+  <div class="map-north" aria-label="Norr uppåt"><span>N</span><svg viewBox="0 0 22 28"><path d="M11 1 19 24 11 19 3 24Z" fill="#203c31" stroke="#ffffff" stroke-width="1.5"/></svg></div>
+  <div class="scale" id="scale"><div id="scaleLabel">5 km</div><i id="scaleBar"></i></div>
+ </div>
+ <div class="legend" aria-label="Kartans teckenförklaring"><span><i class="swatch as"></i> Åsen</span><span><i class="swatch a"></i> Ån</span><span><i class="swatch both"></i> Båda</span><span><i class="swatch middle"></i> Mellanzon</span><span><i class="swatch water"></i> Vatten</span></div>
+</section>
+<div class="field-summary"><span><strong>389,6 km²</strong> totalt</span><span>Åstorp · Klippan · Bjuv · Svalöv</span></div>
+
+<div class="credits">SCB RegSO 2025 · Region Skåne LCA 20 · Copernicus · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors · V1.0</div>
+</main>
+<dialog id="infoDialog">
+ <div class="dialog-head"><h2>Fältkartan</h2><button class="close-btn" id="closeInfo" aria-label="Stäng information">×</button></div>
+ <p class="dialog-sub">För ditt fågelår 2027</p>
+ <section class="info-section"><h3>Lägg på startskärmen</h3><ol><li>Öppna länken i Chrome på din Pixel.</li><li>Tryck på menyn <strong>⋮</strong>.</li><li>Välj <strong>Lägg till på startskärmen</strong> eller <strong>Installera app</strong> om alternativet visas.</li><li>Öppna ikonen och tryck <strong>Visa min position</strong>. Tillåt plats när telefonen frågar.</li></ol><button id="install" class="secondary-btn" hidden>Installera fältkartan</button><p id="offlineInfo" class="small">Offlinestöd kontrolleras…</p></section>
+ <section class="info-section"><h3>Så fungerar gränsen</h3><p>Åsens kärna följer sammanhängande terräng från 50 m i anslutning till Region Skånes landskapskaraktär 20; åkärnan är sammanhängande terräng upp till 60 m ö.h. inom 3 km från huvudfåran. Två raka linjer förbinder delområdenas ytterpunkter i väst och öst. Hela det fastställda projektområdet är en sammanhängande polygon utan hål. Åsen 188,7 km², Ån 159,6 km², mellanzon 42,2 km²; överlapp 1,0 km² räknas bara en gång i totalen.</p><p>Blå cirkel visar telefonens rapporterade noggrannhet. Vi lägger till en försiktighetsmarginal på 30 m vid gränsbedömningen. Ett osäkert besked betyder att du bör mäta igen eller kontrollera kartan. Efter 60 sekunder markeras positionen som inaktuell. Fyndet räknas om antingen du eller fågeln befinner sig inom projektområdet. Fältkartan visar endast din egen GPS-position; fågelns position bedömer du själv. Inget fynd rapporteras automatiskt.</p></section>
+ <section class="info-section"><h3>Prova utan GPS</h3><p>Endast konstgjorda testpunkter, tydligt märkta. Ingen faktisk telefonposition.</p><div class="demo-grid"><button class="secondary-btn" data-demo="0">Åsen</button><button class="secondary-btn" data-demo="1">Ån</button><button class="secondary-btn" data-demo="2">Båda</button><button class="secondary-btn" data-demo="7">Mellanzon</button><button class="secondary-btn" data-demo="3">Utanför</button><button class="secondary-btn" data-demo="4">Nära gräns</button><button class="secondary-btn" data-demo="6">Osäker delklass</button></div><button class="secondary-btn clear-btn" id="clearPosition">Rensa positionsvisning</button></section>
+ <section class="info-section"><h3>Källor och integritet</h3><p>SCB RegSO 2025 (kommuner), Region Skåne landskapskaraktär 20, © OpenStreetMap contributors (vatten och orter), Copernicus WorldDEM-30 (ythöjd, inte en markmodell). Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>Ingen GPS-historik, extern positionsanalys eller automatisk delning. Kartmaterialet är lokalt på sidan och inga bakgrundskartor hämtas utifrån när du flyttar kartan. Privat arbetsversion. Garmin- eller Artportalenintegration ingår inte.</p><p class="small">Områdesversion MASA-2027-FYRA-V1.0 · 31 december 2026.</p></section>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</body></html>

@@ -1,0 +1,7 @@
+// Cache only public-derived map/app assets, never real GPS data, requests to other sites, or auth pages.
+const CACHE='masa-v1.0-static-r3';
+const ASSETS=['./','./index.html','./style.css','./geo.mjs','./app.mjs','./map-data.json','./terrain.webp','./icon-192.png','./icon-512.png','./manifest.webmanifest','./testfall-v1.json'];
+const allowed=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const path of ASSETS){const req=new Request(new URL(path,self.registration.scope),{cache:'reload',credentials:'same-origin'});const res=await fetch(req);if(!res.ok||res.redirected)throw Error('Asset not available: '+path);const ct=res.headers.get('content-type')||'';if(path.endsWith('.mjs')&&!/javascript|ecmascript/.test(ct))throw Error('Invalid script');if(path.endsWith('.json')&&!/json/.test(ct))throw Error('Invalid data');await cache.put(req,res);}await self.skipWaiting();})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if((key.startsWith('masa-v0.1-static-')||key.startsWith('masa-v1.0-static-'))&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||!allowed.has(req.url))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(req);if(cached)return cached;return fetch(req);})());});
