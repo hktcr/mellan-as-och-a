@@ -9,3 +9,54 @@
 /* Fynd, artregister och bildarkiv – samma lugna redaktionella uttryck. */
 .extra{margin:2.4rem 0 4rem}.extra>p{max-width:76ch;line-height:1.55}.gallery-tabs,.gallery-filter,.gallery-tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:1.25rem 0}.gallery-filter label,.gallery-tools label,.g-light-controls label{font-size:.77rem;color:#536057;display:grid;gap:.3rem}.gallery-filter select,.gallery-filter input,.gallery-tools select,.g-light-controls select,.gallery-tools button,.gallery-tabs button,.gallery-filter button,.g-map button,.g-light-controls button{border:1px solid #d5dad3;background:#fff;color:#2d3e31;padding:.55rem .65rem;font:inherit;border-radius:4px;cursor:pointer}.gallery-tabs button.selected{border-color:#516e54;background:#edf2eb;font-weight:600}.gallery-tools #g-count{margin:0 0 .4rem auto;font-size:.84rem;color:#667168}.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.g-card{min-width:0;display:block;text-align:left;background:#fff;border:1px solid #e4e6e1;padding:0;cursor:pointer;color:inherit}.g-card img{display:block;width:100%;height:174px;object-fit:cover}.g-card div{padding:.75rem}.g-card strong{display:block;font-size:.9rem;line-height:1.3}.g-card small{display:block;font-size:.72rem;color:#59635c;margin-top:.3rem}.g-grid.board{display:block}.g-group{border-top:1px solid #d5dad3;padding:.5rem 0 1.4rem}.g-group h3{margin:.65rem 0;color:#435545}.g-map{max-width:900px;margin:1.25rem auto}.g-map svg{display:block;width:100%;height:auto;border:1px solid #d0d5cc;touch-action:none}.g-maplegend{font-size:.8rem;margin-bottom:.6rem}.g-map circle[role=button]{cursor:pointer}.g-map [hidden]{display:none!important}.g-map button{margin-top:.7rem}.g-dialog{width:min(95vw,960px);max-height:93vh;background:white;border:1px solid #7e8d7d;padding:0;overflow:auto}.g-dialog::backdrop{background:#121916dd}.g-light-head{display:flex;justify-content:space-between;padding:.6rem 1rem;align-items:center}.g-light-head button,.g-light button{border:0;background:#f0f3ef;font-size:1.7rem;color:#344536;padding:.2rem .65rem;cursor:pointer}.g-light{display:flex;align-items:center;justify-content:space-between;background:#17201b;gap:.5rem;padding:.7rem}.g-light img{display:block;max-width:calc(100% - 85px);max-height:56vh;object-fit:contain;min-width:0}.g-light-info{padding:.6rem 1.25rem 1.2rem}.g-light-info h2{margin:.4rem 0}.g-light-info p{margin:.5rem 0}.g-light-info #g-date{font-size:.8rem;color:#647166}.g-light-controls{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;margin-top:.8rem}.g-light-controls button{font-size:.83rem}.find-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem;align-items:start}.find-map{position:relative}.find-map img{display:block;width:100%;height:auto}.find-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.find-map circle{pointer-events:all;cursor:pointer}.found-item{border-top:1px solid #e5e9e2;padding:.6rem 0}.found-item h3,.found-item p{margin:.2rem 0}.landmark-list li{margin:.65rem 0}.landmark-list small{display:block;color:#546459}.header nav{flex-wrap:wrap}.home-finds{font-size:.85rem;margin:.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:.5rem}.home-finds a{white-space:nowrap}#h-table tr[hidden]{display:none}.g-dialog [hidden],.g-map[hidden]{display:none!important}
 @media(max-width:600px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g-card img{height:130px}.g-card div{padding:.5rem}.g-card strong{font-size:.8rem}.gallery-tools #g-count{margin:0;width:100%}.find-layout{grid-template-columns:1fr}.extra{margin:1rem 0 2rem}.g-light img{max-height:50vh}.home-finds{flex-wrap:wrap}}
+
+/* Arkivets ingångar och årslista – redaktionell, responsiv och tangentbordsbar. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.header .nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.4rem;padding:.4rem .9rem;border:1px solid var(--green);border-radius:4px;background:white;color:var(--green-dark);font-weight:600}
+.header .nav-toggle[hidden],.header nav[hidden],.archive-list-controls[hidden],.archive-table tr[hidden],.archive-empty[hidden]{display:none!important}
+input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green-dark);outline-offset:3px}
+.archive-explore{min-width:0;align-self:start;border-left:1px solid var(--line);padding-left:24px}
+.archive-explore>p{font-size:15px;line-height:1.6;margin:0 0 15px}
+.archive-resource-list{display:grid;gap:10px;margin:17px 0}
+.archive-resource{display:block;padding:12px 14px;border:1px solid #d7ded3;border-radius:5px;background:var(--pale);text-decoration:none;color:var(--green-dark)}
+.archive-resource:hover{background:#e8f0e7;color:var(--green-dark)}
+.archive-resource strong{display:block;font-size:16px;line-height:1.35;text-decoration:underline;text-underline-offset:3px}
+.archive-resource small{font-size:.78em;font-weight:500;text-decoration:none}
+.archive-resource span{display:block;color:var(--text);font-size:14px;line-height:1.5;margin-top:4px}
+.subtle,.archive-source{font-size:14px;line-height:1.55}
+.credits{font-size:12px;color:#626262}
+.archive-list-controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:.65rem;align-items:end;margin:1.1rem 0 .8rem;padding:1rem;background:var(--pale);border:1px solid #dce4d9;border-radius:6px}
+.archive-list-controls label{display:grid;gap:.25rem;color:var(--green-dark);font-weight:600;font-size:14px;min-width:0}
+.archive-list-controls input,.archive-list-controls select,.archive-list-controls button{width:100%;min-height:44px;border:1px solid #a3b1a0;border-radius:4px;background:#fff;color:var(--text);font:inherit;font-size:16px;padding:.4rem .6rem}
+.archive-list-controls button{width:auto;color:var(--green-dark)}
+.archive-list-controls .archive-count{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+.archive-empty{padding:1rem;background:var(--pale);border:1px solid var(--line);border-radius:5px}
+.archive-table td:first-child{font-variant-numeric:tabular-nums}
+.archive-table .latin{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.archive-table th[aria-sort=ascending]::after{content:" ↑"}
+.archive-table th[aria-sort=descending]::after{content:" ↓"}
+.archive-table th,.archive-table td,.data-list th,.data-list td{overflow-wrap:anywhere}
+.archive-table tr.new-last td:first-child{font-weight:700}
+.archive-metrics{gap:24px}
+@media(max-width:850px){
+  .home-grid{grid-template-columns:minmax(0,1fr);gap:20px}.home-grid>*{min-width:0}.side{padding-top:0}
+  .header-inner{justify-content:space-between;min-height:64px;padding-block:10px}
+  .header-inner nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:3px 10px;padding-top:6px;border-top:1px solid var(--line)}
+  .header-inner nav a{display:flex;min-height:42px;align-items:center;padding:6px 8px;white-space:normal;font-size:14px;line-height:1.35;border-radius:3px}
+  .header-inner nav a[aria-current=page]{background:var(--pale);text-decoration:underline}
+  .header-inner nav a:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){.archive-body{grid-template-columns:minmax(0,1fr)}.archive-explore{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+@media(max-width:650px){
+  .archive-list-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.75rem}
+  .archive-list-controls label:first-child{grid-column:1/-1}
+  .archive-list-controls select{font-size:14px;min-width:0}
+  .archive-explore{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+  .archive-metrics{gap:10px;justify-content:space-between}
+  .archive-metrics div{flex:1 1 0;min-width:0}
+  .archive-metrics span{font-size:12px;line-height:1.35;overflow-wrap:normal}
+  .archive-table th,.archive-table td{padding:8px 5px;font-size:14px;vertical-align:top}
+  .archive-table td:nth-child(3){width:31%}
+  .data-list th,.data-list td{padding-inline:6px}
+}
+@media(max-width:360px){.shell{padding-inline:14px}.archive-metrics strong{font-size:30px}.archive-metrics span{font-size:11px}.archive-list-controls{grid-template-columns:1fr}.archive-list-controls button{width:100%}}
