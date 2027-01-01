@@ -60,3 +60,43 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
   .data-list th,.data-list td{padding-inline:6px}
 }
 @media(max-width:360px){.shell{padding-inline:14px}.archive-metrics strong{font-size:30px}.archive-metrics span{font-size:11px}.archive-list-controls{grid-template-columns:1fr}.archive-list-controls button{width:100%}}
+
+/* Public observation map: accessible controls, independent place and find layers. */
+.map-layers{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .85rem;border:0;padding:0;margin:0 0 .55rem;font-size:.85rem;min-width:0}
+.map-layers legend{font-weight:600;color:var(--green-dark);padding:0;margin-bottom:.25rem}
+.map-layers label{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;cursor:pointer}
+.map-layers input{width:17px;height:17px;accent-color:var(--green);margin:0}
+.pin-key{width:11px;height:11px;display:inline-block;flex:none;background:#2f6b4c;border:1px solid #234c37;border-radius:50%}
+.pin-key.key-other{background:#ad5525;border-color:#803c17;border-radius:0;transform:rotate(45deg);width:9px;height:9px}
+.map-list-toggle,.map-species-button{font:inherit;cursor:pointer;color:var(--green-dark);background:#fff;border:1px solid #aebdaf;border-radius:4px;padding:.45rem .65rem;min-height:36px;text-align:left}
+.map-list-toggle{margin-left:auto;white-space:nowrap}
+.map-list-toggle:hover,.map-species-button:hover,.map-species-button.is-highlighted{background:#edf3ed}
+.map-list-toggle:focus-visible,.map-species-button:focus-visible,.map-layers input:focus-visible{outline:2px solid #8f451f;outline-offset:3px}
+.map-species-panel{margin:.5rem 0;border:1px solid #d8e2d7;padding:.7rem .85rem;border-radius:5px;background:#fff;font-size:.85rem}
+.map-species-panel[hidden],.map-species-panel [hidden]{display:none!important}
+.map-species-panel p{margin:.2rem 0 .5rem}
+.map-species-list{padding:0;margin:0;list-style:none;max-height:8.6rem;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.25rem}
+.map-species-button{display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%;min-height:40px}
+.map-species-count{font-size:.78rem;color:#45574a;text-align:right}
+.map-species-button[aria-pressed=true]{background:#e4eee5;border-color:#2f6b4c;font-weight:600}
+.map-detail{font-size:.85rem;color:var(--green-dark);margin:.25rem 0;min-height:0}
+.map-detail:empty{display:none}
+.find-map .observation-pin{cursor:pointer;pointer-events:all;outline:0}
+.find-map .observation-pin .pin-hit{fill:transparent;stroke:none;pointer-events:all}
+.find-map .observation-pin .pin-mark,.find-map .observation-pin .pin-ring,.find-map .observation-pin .pin-pulse,.find-map .observation-pin .pin-focus{pointer-events:none}
+.pin-first .pin-mark{fill:#2f6b4c}.pin-other .pin-mark{fill:#ad5525}
+.pin-mark{stroke:#fff;stroke-width:5;paint-order:stroke fill}
+.pin-ring{fill:none;stroke:#203c31;stroke-width:5}
+.pin-pulse{fill:none;stroke:#203c31;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:observation-pulse .8s ease-out 2;opacity:0}
+@keyframes observation-pulse{0%{transform:scale(.85);opacity:.85}100%{transform:scale(1.8);opacity:0}}
+.pin-focus{fill:none;stroke:#111;stroke-width:6;opacity:0}
+.observation-pin:focus-visible .pin-focus{opacity:1}
+.has-highlight .observation-pin:not(.is-highlighted){opacity:.3}
+.observation-pin.is-highlighted .pin-mark{stroke:#fff;stroke-width:7}
+.observation-pin.is-highlighted .pin-focus{opacity:.8;stroke:#264b36;stroke-width:4}
+.found-select{width:auto;background:transparent;border:0;padding:0 .2rem;color:var(--green-dark);min-height:35px}
+@media(max-width:650px){.map-layers{gap:.25rem .65rem}.map-layers label,.map-list-toggle{min-height:44px}.map-list-toggle{margin-left:0}.map-species-button{min-height:44px}.map-species-list{grid-template-columns:1fr;max-height:6rem}}
+@media(prefers-reduced-motion:reduce){.pin-pulse{animation:none;opacity:0}}
+/* The home map is a quiet overview: no interactive marker controls. */
+#home-pins .observation-pin{cursor:default;pointer-events:none}
+#home-pins .observation-pin .pin-focus{display:none}
