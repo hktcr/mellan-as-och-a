@@ -67,7 +67,20 @@ document.addEventListener('DOMContentLoaded',()=>{
   grid.setAttribute('aria-hidden',String(!on));large.setAttribute('aria-hidden',String(on));controls();
  }
  function settle(){cancel();requested=null;gridState(false);root.dataset.phase=current?'photo':'loading';}
- function schedule(){
+ const viewer=document.getElementById('g-dialog');
+ function enlarge(id){
+  if(viewer.open)return;
+  const onBoard=gridMode;
+  cancel();requested=null;
+  if(onBoard)root.dataset.phase='manual-grid';
+  else root.dataset.phase='photo';
+  window.dispatchEvent(new CustomEvent('gallery:open',{detail:id}));
+ }
+ viewer.addEventListener('close',()=>{
+  if(gridMode&&!paused)settle();
+  schedule();
+ });
+ function schedule(){if(viewer.open)return;
   clearTimeout(timer);if(mode==='random'&&!paused&&!document.hidden&&!view.classList.contains('hidden')&&eligible.length>1&&!gridMode){
    timer=setTimeout(cycle,firstView?FIRST_PHOTO_MS:PHOTO_MS);firstView=false;
   }
@@ -76,12 +89,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   const frag=document.createDocumentFragment();
   for(const p of g.images){
    const figure=document.createElement('figure');figure.className='lt-figure';figure.dataset.imageId=p.id;figure.dataset.groupId=g.id;figure.dataset.ratio=p.ratio;
-   const button=document.createElement('button');button.type='button';button.className='lt-picture';button.setAttribute('aria-label','Till ljusbordet: '+p.caption);
+   const button=document.createElement('button');button.type='button';button.className='lt-picture';button.setAttribute('aria-label','Förstora: '+p.caption);
    const img=document.createElement('img');img.src=p.url;img.alt=p.caption;img.width=p.width;img.height=p.height;img.decoding='sync';button.append(img);
    const caption=document.createElement('figcaption');caption.className='lt-caption';
    const date=document.createElement('time');date.dateTime=p.sort_date;date.textContent=p.date_label;date.title=p.date_source;
    const captionText=document.createElement(p.source?'a':'span');if(p.source){captionText.href=p.source;captionText.title='Läs originalnotisen: '+g.title;captionText.rel='noopener noreferrer';}const em=document.createElement('em');em.textContent=p.caption;captionText.append(em);caption.append(date,captionText);
-   figure.append(button,caption);frag.append(figure);button.addEventListener('click',()=>showBoard());
+   figure.append(button,caption);frag.append(figure);button.addEventListener('click',()=>enlarge(p.id));
   }
   target.replaceChildren(frag);fitLarge(target);
  }
@@ -94,12 +107,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function gridUnit(g){
   const b=document.createElement('button');b.type='button';b.className='lt-unit';b.dataset.groupId=g.id;
-  b.setAttribute('aria-label','Visa '+g.images.length+' '+(g.images.length===1?'bild':'bilder')+' tillsammans: '+g.title);
+  b.setAttribute('aria-label','Förstora bild: '+g.title);
   b.title=g.images.map(p=>p.date_label+' — '+p.caption).join('\n');b.dataset.ready='false';
   const imageLoads=[];
   for(const p of g.images){const im=document.createElement('img');im.alt=p.caption;im.dataset.imageId=p.id;im.width=p.width;im.height=p.height;im.decoding='sync';b.append(im);imageLoads.push(new Promise(resolve=>{let fallback=false;im.onload=()=>resolve(true);im.onerror=()=>{if(!fallback){fallback=true;p.gridSrc=p.url;im.src=p.url;}else resolve(false);};im.src=p.gridSrc||p.thumb||p.url;if(im.complete&&im.naturalWidth)resolve(true);}));}
   Promise.all(imageLoads).then(loaded=>{if(loaded.every(Boolean))b.dataset.ready='true';});
-  b.addEventListener('click',()=>{paused=reduced.matches||mode==='chronological';select(g,true);});
+  b.addEventListener('click',e=>enlarge(e.target.dataset.imageId||g.images[0].id));
   return b;
  }
  function refitGrid(){
@@ -180,7 +193,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  async function showBoard(){
   const wasGrid=gridMode;settle();paused=true;const run=token;
-  if(!wasGrid){if(!board.length)fillGrid();if(!(await Promise.all(board.map(g=>readyGroup(g,true)))).every(Boolean)){if(run===token)error('En hel grupp i ljusbordet kunde inte laddas. Storbilden ligger kvar.');return;}if(run!==token)return;gridState(true);root.dataset.phase='manual-grid';status.textContent='Ljusbord · '+board.reduce((n,g)=>n+g.images.length,0)+' bilder. Välj en hel notisgrupp.';}
+  if(!wasGrid){if(!board.length)fillGrid();if(!(await Promise.all(board.map(g=>readyGroup(g,true)))).every(Boolean)){if(run===token)error('En hel grupp i ljusbordet kunde inte laddas. Storbilden ligger kvar.');return;}if(run!==token)return;gridState(true);root.dataset.phase='manual-grid';status.textContent='Ljusbord · '+board.reduce((n,g)=>n+g.images.length,0)+' bilder. Välj en bild för att förstora den.';}
   controls();
  }
  function navigate(delta){

@@ -71,3 +71,39 @@ body:has(.lt-show) .gallery-filter-bar{margin-top:20px}
 
 /* New site: retain original animated stage and white visual treatment. */
 #lt-host[hidden],#g-grid[hidden]{display:none!important}.gallery-tools.lt-only>label,.gallery-tools.lt-only>button{display:none!important}.gallery-tools.lt-only{margin-bottom:0}.lt-toolbar .lt-tools[hidden]{display:none!important}.lt-toolbar{font-size:13px}.lt-mode button{font-size:inherit}.lt-show:fullscreen{background:#fff;padding:1rem;overflow:auto}.lt-show:fullscreen .lt-stage{height:calc(100svh - 90px)}.lt-show[data-phase="empty"] .lt-status{position:static!important;width:auto;height:auto;clip:auto;white-space:normal;text-align:center}.lt-picture:focus-visible{outline:2px solid #576e53}.lt-caption{font-size:13px}.lt-caption time{font-size:11px}@media(max-width:600px){.lt-toolbar{font-size:12px}.lt-modes{flex-wrap:wrap;padding:0 24px}.lt-caption{font-size:12px}.lt-stage{height:clamp(280px,65svh,560px)}}
+
+/* Keep the photograph above the controls. */
+.gallery.extra{margin-top:1.3rem}
+.gallery .gallery-tabs button{font:400 12px/1.4 'Libre Franklin',Arial,sans-serif;letter-spacing:.07em;border:0;background:transparent;padding:8px 3px;min-height:42px;color:#616761}
+.gallery .gallery-tabs button.selected,.gallery .gallery-tabs button:hover{color:#17221b;text-decoration:underline;text-underline-offset:6px}
+.gallery .gallery-filter,.gallery .gallery-tools{justify-content:center;align-items:end;gap:8px 20px;margin:12px auto}
+.gallery :is(.gallery-filter,.gallery-tools) :is(select,button){border:0;border-bottom:1px solid #d8ddd8;border-radius:0;background:transparent;padding:7px 3px;font-size:13px}
+.gallery .gallery-tools #g-count{margin:0;text-align:center;font-size:12px}
+.gallery .g-card,.gallery .g-group{border:none;box-shadow:none;background:transparent}
+.gallery .g-card div{padding:8px 0 14px;text-align:center}
+.gallery .g-card strong{font:italic 14px/1.4 Georgia,serif}
+.gallery .g-card small{margin-top:4px}
+.gallery .g-card,.lt-picture,.lt-unit{cursor:zoom-in}
+.gallery>p.subtle{text-align:center;margin:2rem auto}
+.g-dialog[open]{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d100f;color:white;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;overscroll-behavior:contain}
+.g-dialog::backdrop{background:#0d100f}
+html:has(.g-dialog[open]){overflow:hidden}
+.g-light-head{padding:4px 16px;font:13px system-ui;color:#ddd}
+.g-light{position:relative;background:none;display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%;min-height:0;padding:0 50px;gap:0}
+.g-light img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+.g-light button,.g-light-head button{border:none;background:transparent;color:white;width:44px;height:44px;padding:0;font:32px/1 system-ui}
+.g-light button{position:absolute;top:50%;transform:translateY(-50%);background:#1118;border-radius:50%}
+#g-prev{left:4px}#g-next{right:4px}
+.g-light button:disabled{opacity:.22}
+.g-light-info{text-align:center;padding:10px 14px 14px;max-height:28dvh;overflow:auto;font:13px/1.4 system-ui;color:#ddd}
+.g-light-info #g-title{font:400 17px/1.3 Georgia,serif;color:white;margin:0}
+.g-light-info p{margin:4px auto;max-width:80ch}
+.g-light-info #g-date,.g-light-info a,.g-light-controls label{color:#bdc6c0;font-size:12px}
+.g-light-info #g-date{display:inline;margin-right:10px}
+.g-light-controls{justify-content:center;align-items:center;gap:14px;margin-top:4px}
+.g-light-controls label{display:flex;align-items:center}
+.g-light-controls :is(button,select){color:white;background:transparent;border:none;padding:5px 2px;font-size:12px;color-scheme:dark}
+.g-dialog button:hover,.g-dialog a:hover{text-decoration:underline}
+.g-dialog :focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:650px),(max-height:520px){.g-light{padding:0}.g-light-controls{gap:8px}.g-light-info{padding:6px}.g-light-info #g-title{font-size:15px}.g-light button{width:36px}.gallery .gallery-tabs{gap:15px}}
+@media(max-height:520px){.g-light-head{position:absolute;inset:0 0 auto;z-index:2;background:linear-gradient(#1118,transparent)}.g-dialog[open]{grid-template-rows:minmax(0,1fr) auto}.g-light-info{max-height:21dvh}}
