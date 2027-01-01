@@ -1,1 +1,360 @@
-{"schemaVersion":1,"year":2027,"boundaryVersion":"MASA-2027-FYRA-V1.0","status":"not-imported","finds":[]}
+{
+  "schemaVersion": 1,
+  "year": 2027,
+  "boundaryVersion": "MASA-2027-FYRA-V1.0",
+  "status": "ready",
+  "finds": [
+    {
+      "id": "p27-001",
+      "taxonId": "103052",
+      "name": "domherre",
+      "date": "2027-01-01",
+      "order": 1,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-002",
+      "taxonId": "103026",
+      "name": "talgoxe",
+      "date": "2027-01-01",
+      "order": 2,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-003",
+      "taxonId": "103034",
+      "name": "råka",
+      "date": "2027-01-01",
+      "order": 3,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-004",
+      "taxonId": "103032",
+      "name": "skata",
+      "date": "2027-01-01",
+      "order": 4,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-005",
+      "taxonId": "103035",
+      "name": "kråka",
+      "date": "2027-01-01",
+      "order": 5,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        467,
+        553
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Kvidinge kyrka (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-006",
+      "taxonId": "100045",
+      "name": "sångsvan",
+      "date": "2027-01-01",
+      "order": 6,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        513,
+        484
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps kungsgård (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-007",
+      "taxonId": "103028",
+      "name": "trädkrypare",
+      "date": "2027-01-01",
+      "order": 7,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-008",
+      "taxonId": "103027",
+      "name": "nötväcka",
+      "date": "2027-01-01",
+      "order": 8,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-009",
+      "taxonId": "103033",
+      "name": "kaja",
+      "date": "2027-01-01",
+      "order": 9,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-010",
+      "taxonId": "100067",
+      "name": "havsörn",
+      "date": "2027-01-01",
+      "order": 10,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-011",
+      "taxonId": "102966",
+      "name": "gråtrut",
+      "date": "2027-01-01",
+      "order": 11,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-012",
+      "taxonId": "103025",
+      "name": "blåmes",
+      "date": "2027-01-01",
+      "order": 12,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-013",
+      "taxonId": "100082",
+      "name": "röd glada",
+      "date": "2027-01-01",
+      "order": 13,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-014",
+      "taxonId": "102928",
+      "name": "grågås",
+      "date": "2027-01-01",
+      "order": 14,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-015",
+      "taxonId": "103058",
+      "name": "bläsgås",
+      "date": "2027-01-01",
+      "order": 15,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-016",
+      "taxonId": "102989",
+      "name": "gärdsmyg",
+      "date": "2027-01-01",
+      "order": 16,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        553,
+        491
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps Ene (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-017",
+      "taxonId": "102933",
+      "name": "gräsand",
+      "date": "2027-01-01",
+      "order": 17,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        544,
+        442
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps mader (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-018",
+      "taxonId": "102937",
+      "name": "knipa",
+      "date": "2027-01-01",
+      "order": 18,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": true,
+      "publicMapPoint": [
+        544,
+        442
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Tomarps mader (ungefärlig lokalmarkering)"
+    },
+    {
+      "id": "p27-019",
+      "taxonId": "102929",
+      "name": "kanadagås",
+      "date": "2027-01-01",
+      "order": 19,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    },
+    {
+      "id": "p27-020",
+      "taxonId": "102998",
+      "name": "koltrast",
+      "date": "2027-01-01",
+      "order": 20,
+      "yearFirst": true,
+      "verified": true,
+      "visibility": "public",
+      "positionApproved": false,
+      "publicMapPoint": null,
+      "municipality": "",
+      "zones": []
+    }
+  ]
+}

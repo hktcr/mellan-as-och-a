@@ -1,1 +1,89 @@
-{"year":2027,"goal":170,"boundaryVersion":"MASA-2027-FYRA-V1.0","status":"unverified","verifiedAt":null,"species":[]}
+{
+  "year": 2027,
+  "goal": 170,
+  "boundaryVersion": "MASA-2027-FYRA-V1.0",
+  "status": "verified",
+  "verifiedAt": "2027-01-01T15:55:03.566Z",
+  "species": [
+    {
+      "taxonId": "103052",
+      "name": "domherre"
+    },
+    {
+      "taxonId": "103026",
+      "name": "talgoxe"
+    },
+    {
+      "taxonId": "103034",
+      "name": "råka"
+    },
+    {
+      "taxonId": "103032",
+      "name": "skata"
+    },
+    {
+      "taxonId": "103035",
+      "name": "kråka"
+    },
+    {
+      "taxonId": "100045",
+      "name": "sångsvan"
+    },
+    {
+      "taxonId": "103028",
+      "name": "trädkrypare"
+    },
+    {
+      "taxonId": "103027",
+      "name": "nötväcka"
+    },
+    {
+      "taxonId": "103033",
+      "name": "kaja"
+    },
+    {
+      "taxonId": "100067",
+      "name": "havsörn"
+    },
+    {
+      "taxonId": "102966",
+      "name": "gråtrut"
+    },
+    {
+      "taxonId": "103025",
+      "name": "blåmes"
+    },
+    {
+      "taxonId": "100082",
+      "name": "röd glada"
+    },
+    {
+      "taxonId": "102928",
+      "name": "grågås"
+    },
+    {
+      "taxonId": "103058",
+      "name": "bläsgås"
+    },
+    {
+      "taxonId": "102989",
+      "name": "gärdsmyg"
+    },
+    {
+      "taxonId": "102933",
+      "name": "gräsand"
+    },
+    {
+      "taxonId": "102937",
+      "name": "knipa"
+    },
+    {
+      "taxonId": "102929",
+      "name": "kanadagås"
+    },
+    {
+      "taxonId": "102998",
+      "name": "koltrast"
+    }
+  ]
+}
