@@ -100,3 +100,25 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
 /* The home map is a quiet overview: no interactive marker controls. */
 #home-pins .observation-pin{cursor:default;pointer-events:none}
 #home-pins .observation-pin .pin-focus{display:none}
+
+/* Nästa på tur: restrained, readable and separate from the year's progress. */
+.next-card{margin:1.3rem 0;padding:1rem 1.15rem;border:1px solid #dde3dc;border-radius:9px;background:#fff}
+.next-card h2{font-size:1.2rem;line-height:1.25;margin:0 0 .25rem;color:var(--green-dark)}
+.next-intro{font-size:.87rem;color:#454d47;margin:0 0 .7rem}
+.next-candidates{list-style:none;list-style-position:outside;counter-reset:next;display:grid;gap:.4rem;margin:.65rem 0;padding:0}
+.next-candidates:empty,#next-hits:empty{display:none}
+.next-candidates li{counter-increment:next;display:grid;grid-template-columns:1.4rem minmax(0,1fr) auto;gap:.45rem;align-items:baseline;border-bottom:1px solid #e7ece5;padding:.45rem 0}
+.next-candidates li::before{content:counter(next);font-size:.78rem;font-weight:600;color:var(--green-dark)}
+.next-name{font-weight:600;overflow-wrap:anywhere}
+.next-score,.next-zone{font-size:.78rem;color:#45574a}
+.next-zone{display:block;line-height:1.4;margin-top:.2rem}
+.next-hit{border-left:3px solid #2f6b4c;background:#edf4ee;color:#234b34;padding:.55rem .65rem;margin:.4rem 0;font-size:.85rem;overflow-wrap:anywhere}
+.next-method{font-size:.85rem;margin-top:.65rem;color:#45574a}
+.next-method summary{cursor:pointer;color:var(--green-dark);min-height:32px;padding:.3rem 0;line-height:1.6;font-weight:600}
+.next-method p{margin:.45rem 0}
+.next-method summary:focus-visible{outline:2px solid #8f451f;outline-offset:3px}
+@media(max-width:650px){.next-card{padding:.85rem}.next-method summary{min-height:44px}.next-candidates li{grid-template-columns:1.15rem minmax(0,1fr) auto;gap:.35rem}}
+/* Unknown is deliberately not rendered as a zero-valued progress bar. */
+.year-card [hidden],[data-year-species][hidden],[data-year-list-message][hidden]{display:none!important}
+.year-card .progress-heading{flex-wrap:wrap}
+.year-card [data-year-count]{white-space:normal;overflow-wrap:anywhere}
