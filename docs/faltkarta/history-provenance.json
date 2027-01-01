@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "status": "documented-unverified",
+  "historySHA256": "2ed5cf5288cde1936180d44c8b6e67699f95c2ea267627cdbbf83ac5cac74361",
+  "originalAggregateCSV_SHA256": "02812acc214918447a80447189f99a02dc0db38aa3cba8e9a15a6c9330b8b46f",
+  "originalReportPDF_SHA256": "98e094619a87c28e7162950ed36834d45b0af5d0b87258872bd4d958c46495d9",
+  "sourceWebCommit": "6d663d770e5467f9505badb2cf928bce3236e6ff",
+  "boundaryVersion": "MASA-2027-FYRA-V1.0",
+  "currentBoundarySHA256": "a9097fc647d61d6dae55242d8b055d3e0068d44aea108de349939061c7824847",
+  "originalGeometryHashVerified": false,
+  "originalRequestAndBatchReceiptsVerified": false,
+  "documentedExtractDate": "2026-12-31",
+  "documentedExtractWindowEuropeStockholm": "21:12–21:16",
+  "sourceAsDocumented": "SLU Artdatabanken / Artportalen, SOS WFS",
+  "sourceURL": "https://sosgeo.artdata.slu.se/geoserver/SOS/ows",
+  "termsURL": "https://www.slu.se/artdatabanken/rapportering-och-fynd/oppna-data-och-apier/api-villkor/",
+  "datasetMetadataURL": "https://github.com/biodiversitydata-se/SOS/blob/78f29a61ae458809afa36a996730cd882587105b/Src/SOS.Lib/Resources/DataProvider/Eml/Artportalen.eml.xml",
+  "rows": 243,
+  "marked2026": 175,
+  "reportedStrong": 234,
+  "limitations": "Byteidentitet och rader kontrollerade mot äldre artlistan. Det oberoende geografiska belägget, originalets källanropslogg, fullständiga batchkvitton och faktiskt använd provider ej verifierade. Ingen uppgift om total täckning, enskilda fynd, frånvaro eller lokala förekomster."
+}

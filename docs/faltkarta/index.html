@@ -14,6 +14,8 @@
  <button type="button" class="icon-btn info-btn" id="openInfo" aria-label="Information och installation" title="Information och installation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01" stroke-linecap="round"/></svg></button>
 </header>
 <main class="shell">
+<nav class="field-nav" aria-label="Fältverktygen"><a href="#field-map">Karta</a><a href="#field-days">Fältdagar</a><a href="#field-places">Platser</a><a href="#public-year">Årslista &amp; tips</a><a href="#field-history">Historik</a><a href="#field-export">Backup</a></nav>
+<section id="field-map" aria-label="Karta och position">
 <section class="topline"><div><div class="eyebrow">DIN FÄLTKARTA</div><h1>Var är jag?</h1></div><span class="version"><span aria-hidden="true">◉</span> Fastställt område · V1.0</span></section>
 <section class="statuscard" id="statusCard" data-state="idle" role="status" aria-live="polite">
  <div class="status-icon" id="statusIcon" aria-hidden="true">⌖</div>
@@ -22,13 +24,14 @@
 </section>
 <section class="action-area">
  <button class="gps-btn" id="gps" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span id="gpsLabel">Visa min position</span></button>
- <div class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> GPS endast när du trycker. Koordinaterna stannar i appen.</div>
+ <div class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> GPS endast när du trycker. Koordinaterna stannar i appen; sparas bara vid ditt uttryckliga val.</div>
 </section>
 <section class="map-card" aria-label="Karta med projektområdet">
+ <div id="pickToolbar" class="pick-toolbar" hidden><p>Flytta kartan så att korssiktet ligger på önskad plats.</p><button id="confirmMapPick" type="button" class="primary-small">Välj kartans mittpunkt</button><button id="cancelMapPick" class="secondary-btn" type="button">Avbryt</button></div>
  <div class="map-toolbar"><span class="map-caption"><span class="map-dot"></span> <span id="mapCaption">Hela projektet</span></span><div class="map-view"><button id="whole" type="button" class="mini-btn" aria-label="Visa hela området">Hela området</button><button id="recenter" type="button" class="mini-btn" disabled aria-label="Centrera på senaste position">Min position</button></div></div>
  <div class="map-viewport" id="mapViewport">
-  <canvas id="map" aria-label="Interaktiv karta: Åsen grön, Ån guld, överlapp mörkgrön, mellanzon lila. Blå prick visar din position efter platsbegäran." role="img"></canvas>
-  <div class="map-loading" id="mapLoading">Läser in kartan…</div>
+  <canvas id="map" tabindex="0" aria-label="Interaktiv karta: Åsen grön, Ån guld, överlapp mörkgrön, mellanzon lila. Blå prick visar din position efter platsbegäran." role="img"></canvas>
+  <div id="placeReticle" class="map-reticle" hidden aria-hidden="true">＋</div><div class="map-loading" id="mapLoading">Läser in kartan…</div>
   <div class="map-controls"><button id="zoomIn" aria-label="Zooma in" type="button">+</button><button id="zoomOut" aria-label="Zooma ut" type="button">−</button></div>
   <div class="map-north" aria-label="Norr uppåt"><span>N</span><svg viewBox="0 0 22 28"><path d="M11 1 19 24 11 19 3 24Z" fill="#203c31" stroke="#ffffff" stroke-width="1.5"/></svg></div>
   <div class="scale" id="scale"><div id="scaleLabel">5 km</div><i id="scaleBar"></i></div>
@@ -38,6 +41,87 @@
 <div class="field-summary"><span><strong>389,6 km²</strong> totalt</span><span>Åstorp · Klippan · Bjuv · Svalöv</span></div>
 
 <div class="credits">SCB RegSO 2025 · Region Skåne LCA 20 · Copernicus · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors · V1.0</div>
+</section>
+<section class="companion-card" id="field-days" aria-labelledby="daysHeading">
+ <div class="field-heading"><div><p class="eyebrow">LOKALT FÄLTREGISTER</p><h2 id="daysHeading">Fältdagar</h2></div><span class="field-pill">Ej rapporterade</span></div>
+ <p>För egna noteringar. Flera fynd av samma art går bra. Ingenting här räknas automatiskt som verifierat årskryss.</p>
+ <p id="localStatus" role="status" aria-live="polite">Öppnar lokal lagring…</p>
+ <button class="secondary-btn" type="button" id="reloadLocal">Läs om lokala uppgifter</button>
+ <form id="dayForm" class="field-form">
+  <fieldset id="dayFields" disabled><legend>Skapa eller redigera fältdag</legend>
+   <div class="field-grid"><label>Datum <input id="dayDate" type="date" min="2027-01-01" max="2027-12-31" required></label><label>Namn (frivilligt) <input id="dayName" maxlength="120" placeholder="Ex. Morgon vid ån"></label></div>
+   <div class="field-buttons"><button id="saveDay" class="primary-small" type="submit">Skapa fältdag</button><button id="cancelDay" class="secondary-btn" type="button" hidden>Avbryt</button></div>
+  </fieldset>
+ </form>
+ <div class="field-grid"><label>Aktiv fältdag <select id="daySelect"><option value="">Ingen fältdag ännu</option></select></label><button id="editDay" class="secondary-btn" type="button" disabled>Redigera fältdag</button></div>
+ <form id="obsForm" class="field-form">
+  <fieldset id="obsFields" disabled><legend id="obsLegend">Ny observation</legend>
+   <label>Art <input id="obsSpecies" list="speciesSuggestions" maxlength="120" required autocomplete="off" placeholder="Skriv art eller välj förslag"><datalist id="speciesSuggestions"></datalist></label>
+   <div class="field-grid"><label>Tid (svensk lokal tid) <input id="obsTime" type="time" required></label><label>Antal (tomt = okänt) <input id="obsCount" type="number" min="1" max="10000000" step="1" inputmode="numeric"></label><label>Aktivitet <input id="obsActivity" maxlength="120" placeholder="Ex. födosökande"></label><label>Ålder <input id="obsAge" maxlength="120" placeholder="Ex. adult, juvenil"></label></div>
+   <label>Plats <select id="obsPlace"><option value="">Ingen plats vald</option></select></label>
+   <div class="field-location">
+    <div class="field-buttons"><button id="obsGPS" class="secondary-btn" type="button">Koppla GPS-position</button><button id="obsMapPick" class="secondary-btn" type="button">Justera / välj på kartan</button></div>
+    <p id="obsLinkStatus" class="field-note" role="status" aria-live="polite" aria-atomic="true">Ingen ny position kopplad. Du kan också välja en sparad plats ovan.</p>
+    <p id="obsFixAge" class="small" aria-live="off" hidden></p>
+    <div id="obsLocationPanel" hidden>
+      <label>Namn på kopplad plats <input id="obsLocationName" maxlength="120" autocomplete="off"></label>
+      <label class="check-row"><input id="obsReusePlace" type="checkbox" checked> Spara också platsen i Mina platser för återanvändning</label>
+      <p class="small">Positionen blir en lokal snapshot i observationen. Inget sparas förrän du sparar observationen.</p>
+    </div>
+    <button id="cancelObsLocation" class="secondary-btn" type="button" hidden>Avbryt ny positionskoppling</button>
+   </div>
+   <label>Privat anteckning <textarea id="obsNote" rows="3" maxlength="4000"></textarea></label>
+   <div class="field-buttons"><button id="saveObs" class="primary-small" type="submit">Spara observation lokalt</button><button id="cancelObs" class="secondary-btn" type="button" hidden>Avbryt redigering</button></div>
+  </fieldset>
+ </form>
+ <p id="obsSummary" class="small">Inga lokala uppgifter ännu.</p><ul id="obsList" class="field-list"></ul>
+</section>
+<section class="companion-card" id="field-places" aria-labelledby="placesHeading">
+ <div class="field-heading"><div><p class="eyebrow">BARA PÅ ENHETEN</p><h2 id="placesHeading">Mina platser</h2></div></div>
+ <p>Namnge en plats från en ny GPS-fix eller kartans mittpunkt. Manuella punkter är uppskattningar, inte GPS. Redigering ändrar inte platsen i redan sparade observationer.</p>
+ <form id="placeForm" class="field-form">
+  <fieldset id="placeFields" disabled><legend id="placeLegend">Spara ny plats</legend>
+   <label>Platsnamn <input id="placeName" maxlength="120" required autocomplete="off"></label>
+   <div class="field-buttons"><button id="pickGPS" type="button" class="secondary-btn">Använd aktuell GPS</button><button id="startMapPick" type="button" class="secondary-btn">Välj på kartan</button></div>
+   <p id="placeDraft" class="field-note" role="status">Ingen plats vald.</p>
+   <div class="field-buttons"><button id="savePlace" class="primary-small" type="submit" disabled>Spara plats</button><button id="cancelPlace" class="secondary-btn" type="button">Rensa / avbryt</button></div>
+  </fieldset>
+ </form>
+ <ul id="placeList" class="field-list"></ul>
+</section>
+<section class="companion-card" id="public-year" aria-labelledby="publicHeading">
+ <div class="field-heading"><div><p class="eyebrow">PUBLIKT GRANSKAT UNDERLAG</p><h2 id="publicHeading">Årslista och nästa på tur</h2></div></div>
+ <p id="publicStatus" role="status">Läser publikt underlag…</p>
+ <h3 id="publicCount">Ej verifierad</h3><ul id="publicSpecies" class="public-species"></ul>
+ <h3>Aktuella tips</h3><p id="publicNextStatus">Inga tips visas innan underlaget godkänts.</p><ul id="publicNext" class="field-list"></ul><ul id="publicHits" class="field-list"></ul>
+ <button id="refreshPublic" class="secondary-btn" type="button">Kontrollera publikt underlag</button>
+ <p class="small">Källa: <a href="../artlista/">projektets årslista</a> och <a href="../">Nästa på tur</a>. Historiskt underlag från SLU Artdatabanken / Artportalen. Relativa poäng, inte sannolikheter. Inga lokala noteringar ingår.</p>
+</section>
+<section class="companion-card" id="field-history" aria-labelledby="historyHeading">
+ <div class="field-heading"><div><p class="eyebrow">ÄLDRE DOKUMENTERAT UTDRAG · BEGRÄNSAT</p><h2 id="historyHeading">Äldre artunderlag</h2></div></div>
+ <p>Äldre uttag från 31 december 2026, avsett för projektområdet V1.0. Filen matchar den då levererade positionsfria artlistan, men uttagets geografiska urval och fullständighet kan ännu inte verifieras oberoende. Använd listan som uppslag, inte som bevis på förekomst i området.</p>
+ <section class="historical-aggregate" aria-labelledby="aggregateHeading">
+  <h3 id="aggregateHeading">Historiska artdagar – tid på året och breda områden</h3>
+  <p id="historicalAggregateStatus" role="status">Inget granskat tids-/områdesaggregat har exporterats ännu.</p>
+  <label>Sök i verifierade grova aggregat <input id="aggregateSearch" type="search" placeholder="Svenskt artnamn" disabled></label>
+  <ul id="aggregateList" class="field-list"></ul><button id="aggregateMore" class="secondary-btn" type="button" hidden>Visa fler arter</button>
+  <p class="small">Endast månaden på året, grovt intervall över unika artdagar från flera år och i förekommande fall ett brett områdesstöd. Inga koordinater, enskilda fynd, exakta dagar/år per art eller små celler. Tomma månader kan vara glest underlag, avsiktligt utelämnade eller sakna rapporter; det är inte ett frånvarobevis eller en sannolikhetsprognos. Källor: <a href="https://www.artportalen.se/">SLU Artdatabanken / Artportalen</a>, <a href="https://github.com/biodiversitydata-se/SOS/blob/78f29a61ae458809afa36a996730cd882587105b/Src/SOS.Lib/Resources/DataProvider/Eml/Artportalen.eml.xml">datasetmetadata</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/legalcode">CC0</a> och <a href="https://www.slu.se/artdatabanken/rapportering-och-fynd/oppna-data-och-apier/api-villkor/">API-villkor</a>.</p>
+ </section>
+ <h3>Äldre artlista för uppslag (inte verifierad tid och plats)</h3>
+ <div class="field-grid"><label>Sök art <input id="historySearch" type="search" placeholder="Art eller vetenskapligt namn"></label><label>Urval <select id="historyFilter"><option value="all">Alla listposter</option><option value="2026">Markerade 2026 i uttaget</option><option value="earlier">Övriga i äldre listan</option></select></label></div>
+ <p id="historyStatus" role="status">Läser lokalt artregister…</p><ul id="historyList" class="field-list"></ul><button id="historyMore" type="button" class="secondary-btn" hidden>Visa fler arter</button>
+ <p class="small">SLU Artdatabanken (2026), <a href="https://www.artportalen.se">Artportalen</a> (SOS WFS, hämtat 31/12 2026), <a href="https://www.slu.se/artdatabanken/rapportering-och-fynd/oppna-data-och-apier/api-villkor/">API-villkor</a>. <a href="../artregister/">Äldre webbregister (samma underlag)</a>. Uttagsrapporten uppger SOS WFS, positiva naturliga fågelfynd på artnivå inom V1.0. Originalets fråge-/batchkvitton och exakt geometri-hash saknas. Års- och osäkerhetsmarkering är återgiven från originalet, inte självständigt verifierad. Varken de enskilda fynden, geografisk täckning eller raritetsgodkännande är styrkta här. Skyddade fynd ingår inte enligt uppgiven källa. Inga kartpositioner, datum, antal, delområdesdata eller frånvaroanspråk. Åstorps äldre porträtt bevisar inte ursprung i det nya området.</p><p class="small">Källvillkor: <a href="https://www.slu.se/artdatabanken/rapportering-och-fynd/oppna-data-och-apier/api-villkor/">regler för SLU Artdatabankens information</a>. Genom att använda denna applikation åtar jag mig att följa regler för användning av SLU Artdatabankens information, inklusive att respektera tredje mans upphovsrätt. Detta åtagande görs även direkt mot SLU. Vid brott mot detta kan jag förlora rätten att använda applikationen.</p>
+</section>
+<section class="companion-card" id="field-export" aria-labelledby="backupHeading">
+ <div class="field-heading"><div><p class="eyebrow">DINA LOKALA UPPGIFTER</p><h2 id="backupHeading">Backup och export</h2></div></div>
+ <p>Uppgifterna stannar i webbläsarens lokala databas för den här webbplatsen och profilen. De kan försvinna om webbplatsdata rensas, i privat läge, vid lagringsbrist eller på ny enhet. Säkerhetskopiera regelbundet. Ingen inloggning, synk eller överföring.</p>
+ <div class="field-buttons"><button id="backup" type="button" class="primary-small" disabled>Hämta full privat JSON-backup</button><label class="file-label">Läs tillbaka JSON-backup <input id="restore" type="file" accept=".json,application/json" aria-describedby="backupStatus" disabled></label></div>
+ <p id="backupStatus" class="field-note" role="status" aria-live="polite" aria-atomic="true">Ingen återläsning utförd.</p>
+ <p class="small">Återläsning förenar identiska poster och nya poster; konflikter eller felaktiga filer avvisas helt. Backup innehåller privata platser och anteckningar. Dela den inte offentligt.</p>
+ <fieldset id="csvFields" disabled><legend>CSV för manuell hemrapportering</legend><label class="check-row"><input id="csvDay" type="checkbox"> Endast aktiv fältdag</label><label class="check-row"><input id="csvExactTime" type="checkbox"> Inkludera separat kolumn med exakt sparad minut (privat)</label><label class="check-row"><input id="csvCoordinates" type="checkbox"> Inkludera privata koordinater</label><label class="check-row"><input id="csvNotes" type="checkbox"> Inkludera privata anteckningar</label><button id="csvExport" class="secondary-btn" type="button">Hämta CSV (semikolon, UTF-8)</button></fieldset>
+ <p class="small">CSV är en granskningsfil, inte en verifierad Artportalen-importmall. Öppna lokalt i kalkylprogram med semikolon som avgränsare och mappa fälten manuellt. Kontrollera taxon, lokal, antal, aktivitet och ålder. Ordinarie rapporttid rundas ned till jämna tio minuter. Exakt sparad minut kan väljas som separat privat kolumn för egen granskning; mappa inte den som rapporttid. GPS-mättid och GPS-noggrannhet gäller sparad plats, inte observationstid. Anteckningar ska inte läggas in som rapportkommentarer utan uttryckligt samtycke. <strong>Ingen direktimport eller rapportering.</strong></p>
+</section>
+
 </main>
 <dialog id="infoDialog">
  <div class="dialog-head"><h2>Fältkartan</h2><button class="close-btn" id="closeInfo" aria-label="Stäng information">×</button></div>
@@ -45,7 +129,7 @@
  <section class="info-section"><h3>Lägg på startskärmen</h3><ol><li>Öppna länken i Chrome på din Pixel.</li><li>Tryck på menyn <strong>⋮</strong>.</li><li>Välj <strong>Lägg till på startskärmen</strong> eller <strong>Installera app</strong> om alternativet visas.</li><li>Öppna ikonen och tryck <strong>Visa min position</strong>. Tillåt plats när telefonen frågar.</li></ol><button id="install" class="secondary-btn" hidden>Installera fältkartan</button><p id="offlineInfo" class="small">Offlinestöd kontrolleras…</p></section>
  <section class="info-section"><h3>Så fungerar gränsen</h3><p>Åsens kärna följer sammanhängande terräng från 50 m i anslutning till Region Skånes landskapskaraktär 20; åkärnan är sammanhängande terräng upp till 60 m ö.h. inom 3 km från huvudfåran. Två raka linjer förbinder delområdenas ytterpunkter i väst och öst. Hela det fastställda projektområdet är en sammanhängande polygon utan hål. Åsen 188,7 km², Ån 159,6 km², mellanzon 42,2 km²; överlapp 1,0 km² räknas bara en gång i totalen.</p><p>Blå cirkel visar telefonens rapporterade noggrannhet. Vi lägger till en försiktighetsmarginal på 30 m vid gränsbedömningen. Ett osäkert besked betyder att du bör mäta igen eller kontrollera kartan. Efter 60 sekunder markeras positionen som inaktuell. Fyndet räknas om antingen du eller fågeln befinner sig inom projektområdet. Fältkartan visar endast din egen GPS-position; fågelns position bedömer du själv. Inget fynd rapporteras automatiskt.</p></section>
  <section class="info-section"><h3>Prova utan GPS</h3><p>Endast konstgjorda testpunkter, tydligt märkta. Ingen faktisk telefonposition.</p><div class="demo-grid"><button class="secondary-btn" data-demo="0">Åsen</button><button class="secondary-btn" data-demo="1">Ån</button><button class="secondary-btn" data-demo="2">Båda</button><button class="secondary-btn" data-demo="7">Mellanzon</button><button class="secondary-btn" data-demo="3">Utanför</button><button class="secondary-btn" data-demo="4">Nära gräns</button><button class="secondary-btn" data-demo="6">Osäker delklass</button></div><button class="secondary-btn clear-btn" id="clearPosition">Rensa positionsvisning</button></section>
- <section class="info-section"><h3>Källor och integritet</h3><p>SCB RegSO 2025 (kommuner), Region Skåne landskapskaraktär 20, © OpenStreetMap contributors (vatten och orter), Copernicus WorldDEM-30 (ythöjd, inte en markmodell). Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>Ingen GPS-historik, extern positionsanalys eller automatisk delning. Kartmaterialet är lokalt på sidan och inga bakgrundskartor hämtas utifrån när du flyttar kartan. Privat arbetsversion. Garmin- eller Artportalenintegration ingår inte.</p><p class="small">Områdesversion MASA-2027-FYRA-V1.0 · 31 december 2026.</p></section>
+ <section class="info-section"><h3>Källor och integritet</h3><p>SCB RegSO 2025 (kommuner), Region Skåne landskapskaraktär 20, © OpenStreetMap contributors (vatten och orter), Copernicus WorldDEM-30 (ythöjd, inte en markmodell). Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>Ingen automatisk GPS-historik, extern positionsanalys eller automatisk delning. Endast när du själv sparar en plats eller observation lagras dina val lokalt; säkerhetskopior kan innehålla exakta koordinater. Kartmaterialet är lokalt på sidan och inga bakgrundskartor hämtas utifrån när du flyttar kartan. Garmin- eller Artportalenintegration ingår inte. CSV är endast för manuell mappning.</p><p class="small">Områdesversion MASA-2027-FYRA-V1.0 · 31 december 2026.</p></section>
 </dialog>
 <script type="module" src="./app.mjs"></script>
 </body></html>

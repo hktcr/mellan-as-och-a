@@ -1,9 +1,11 @@
-import {classify} from './geo.mjs';
+import {classify,project} from './geo.mjs';
+import {captureGPS,manualPosition} from './field-core.mjs';
+import {mountCompanion} from './field-companion.mjs';
 const $=id=>document.getElementById(id);
 const canvas=$('map'),ctx=canvas.getContext('2d',{alpha:false}),viewport=$('mapViewport');
 let data,fixtures,paths,terrain=null,fix=null,lastResult=null,simulation=false,requesting=false,loadError=false,ready=false,requestId=0;
 let width=1,height=1,dpr=1,cx=0,cy=0,zoom=.01,fitZoom=.01,raf=0,manualView=false;
-let installPrompt=null;
+let installPrompt=null, savedPlace=null, pendingGPSReject=null;
 const COL={ink:'#203c31',as:'#357a55',a:'#b98632',water:'#217ead'};
 const pathOf=(polygons)=>{const p=new Path2D();for(const poly of polygons)for(const ring of poly){if(!ring.length)continue;p.moveTo(...ring[0]);for(let i=1;i<ring.length;i++)p.lineTo(...ring[i]);p.closePath();}return p;};
 const linesOf=(lines,close=false)=>{const p=new Path2D();for(const ring of lines){if(!ring.length)continue;p.moveTo(...ring[0]);for(let i=1;i<ring.length;i++)p.lineTo(...ring[i]);if(close)p.closePath();}return p;};
@@ -70,12 +72,19 @@ function draw(){
     if(simulation){ctx.font='700 11px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText('TEST',px+12,py+4);ctx.fillStyle='#274578';ctx.fillText('TEST',px+12,py+4);}
    }
  }
+ if(savedPlace){
+   const p=project(savedPlace.lon,savedPlace.lat);if(p){const [px,py]=screen(...p);
+     ctx.beginPath();ctx.moveTo(px,py-9);ctx.lineTo(px+9,py);ctx.lineTo(px,py+9);ctx.lineTo(px-9,py);ctx.closePath();ctx.fillStyle='#a34c25';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+     ctx.font='700 11px system-ui';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeText('PLATS',px+13,py+4);ctx.fillStyle='#843c20';ctx.fillText('PLATS',px+13,py+4);
+   }
+ }
  const target=80/zoom;const pow=10**Math.floor(Math.log10(target));let step=pow;for(const m of [1,2,5,10]){if(m*pow<=target)step=m*pow;}
  $('scaleBar').style.width=Math.max(15,Math.round(step*zoom))+'px';$('scaleLabel').textContent=step>=1000?(step/1000).toLocaleString('sv-SE')+' km':Math.round(step)+' m';
 }
 function resize(){const rect=viewport.getBoundingClientRect();const oldWidth=width,oldHeight=height;width=Math.max(1,rect.width);height=Math.max(1,rect.height);dpr=Math.min(window.devicePixelRatio||1,2.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);if(ready&&(!manualView||oldWidth<10||oldHeight<10)){fitAll();if(fix&&lastResult?.point)fitPosition(false);}scheduleDraw();}
 new ResizeObserver(resize).observe(viewport);
 function changeZoom(factor,sx=width/2,sy=height/2){if(!ready)return;const [wx,wy]=world(sx,sy),next=Math.max(Math.min(zoom*factor,1.8),Math.min(fitZoom*.45,.003));if(next===zoom)return;zoom=next;cx=wx-(sx-width/2)/zoom;cy=wy+(sy-height/2)/zoom;manualView=true;$('mapCaption').textContent='Utforskar kartan';scheduleDraw();}
+canvas.addEventListener('keydown',e=>{if(!ready)return;const step=36/zoom;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key)){e.preventDefault();manualView=true;if(e.key==='ArrowLeft')cx-=step;if(e.key==='ArrowRight')cx+=step;if(e.key==='ArrowUp')cy+=step;if(e.key==='ArrowDown')cy-=step;if(e.key==='+'||e.key==='=')changeZoom(1.6);if(e.key==='-')changeZoom(1/1.6);scheduleDraw();}});
 $('zoomIn').onclick=()=>changeZoom(1.6);$('zoomOut').onclick=()=>changeZoom(1/1.6);$('whole').onclick=fitAll;$('recenter').onclick=()=>fitPosition(true);
 canvas.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();const r=canvas.getBoundingClientRect();changeZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
 const pointers=new Map();
@@ -113,31 +122,55 @@ function setFix(f,isDemo){
  renderStatus(code,detail,code!=='unknown');$('gps').disabled=false;$('gpsLabel').textContent='Visa min position';$('recenter').disabled=!lastResult.point;
  if(lastResult.point)fitPosition(false);else fitAll();scheduleDraw();
 }
-function resetPosition(){requestId++;fix=null;lastResult=null;simulation=false;requesting=false;$('gps').disabled=!ready;$('gpsLabel').textContent='Visa min position';$('recenter').disabled=true;renderStatus('idle');fitAll();}
+function cancelGPSRequest(){if(pendingGPSReject){pendingGPSReject(Error('GPS-begäran avbruten.'));pendingGPSReject=null;}}
+function resetPosition(){cancelGPSRequest();requestId++;fix=null;lastResult=null;simulation=false;requesting=false;$('gps').disabled=!ready;$('gpsLabel').textContent='Visa min position';$('recenter').disabled=true;renderStatus('idle');fitAll();}
 function gpsError(message){fix=null;lastResult=null;simulation=false;requesting=false;$('gps').disabled=!ready;$('gpsLabel').textContent='Försök igen';$('recenter').disabled=true;renderStatus('unknown',message);scheduleDraw();}
-$('gps').onclick=()=>{
- if(!ready||requesting)return;
- simulation=false;fix=null;lastResult=null;requesting=true;const id=++requestId;$('gps').disabled=true;$('gpsLabel').textContent='Söker GPS…';$('recenter').disabled=true;renderStatus('loading');scheduleDraw();
- if(!window.isSecureContext||!navigator.geolocation){gpsError('Platsåtkomst saknas här. Öppna sidan direkt i Chrome via den säkra länken.');return;}
- try{navigator.geolocation.getCurrentPosition(pos=>{if(id!==requestId)return;setFix({lon:pos.coords.longitude,lat:pos.coords.latitude,accuracy:pos.coords.accuracy,timestamp:pos.timestamp},false);},err=>{if(id!==requestId)return;gpsError(err.code===1?'Platsbehörighet nekad. Tillåt plats i webbläsaren och försök igen.':err.code===2?'GPS kunde inte bestämma din position. Prova på en öppen plats.':'Det tog för lång tid att få en position. Försök igen.');},{enableHighAccuracy:true,maximumAge:0,timeout:18000});}catch{gpsError('Platsåtkomst är inte tillåten i denna webbläsarvy. Öppna länken i Chrome.');}
-};
+function requestGPSPosition(){
+ if(!ready||requesting)return Promise.reject(Error('Kartan eller GPS är redan upptagen.'));
+ return new Promise((resolve,reject)=>{
+  simulation=false;fix=null;lastResult=null;requesting=true;const id=++requestId;pendingGPSReject=reject;
+  $('gps').disabled=true;$('gpsLabel').textContent='Söker GPS…';$('recenter').disabled=true;renderStatus('loading');scheduleDraw();
+  const fail=msg=>{if(id!==requestId)return;pendingGPSReject=null;gpsError(msg);reject(Error(msg));};
+  if(!window.isSecureContext||!navigator.geolocation){fail('Platsåtkomst saknas här. Öppna sidan direkt i Chrome via den säkra länken.');return;}
+  try{
+   navigator.geolocation.getCurrentPosition(pos=>{
+     if(id!==requestId)return;pendingGPSReject=null;
+     try{
+       setFix({lon:pos.coords.longitude,lat:pos.coords.latitude,accuracy:pos.coords.accuracy,timestamp:pos.timestamp},false);
+       resolve(captureGPS(fix,data.zones,Date.now(),false));
+     }catch(e){if(requesting)gpsError('GPS lämnade ogiltiga uppgifter. Mät igen.');reject(e);}
+   },err=>fail(err.code===1?'Platsbehörighet nekad. Tillåt plats i webbläsaren och försök igen.':err.code===2?'GPS kunde inte bestämma din position. Prova på en öppen plats.':'Det tog för lång tid att få en position. Försök igen.'),{enableHighAccuracy:true,maximumAge:0,timeout:18000});
+  }catch{fail('Platsåtkomst är inte tillåten i denna webbläsarvy. Öppna länken i Chrome.');}
+ });
+}
+$('gps').onclick=()=>requestGPSPosition().catch(()=>{});
+
 setInterval(()=>{if(!fix||simulation||requesting)return;
  if(Date.now()-fix.timestamp>60000){if($('statusCard').dataset.state!=='unknown'){renderStatus('unknown','Den senast visade positionen är äldre än 1 minut. Mät igen.',true);$('gpsLabel').textContent='Mät position igen';scheduleDraw();}else $('fixAge').textContent='Inaktuell';}
  else $('fixAge').textContent=Math.floor((Date.now()-fix.timestamp)/1000)+' s sedan';
 },1000);
-const info=$('infoDialog');$('openInfo').onclick=()=>info.showModal();$('closeInfo').onclick=()=>info.close();$('clearPosition').onclick=()=>{resetPosition();info.close();};document.querySelectorAll('[data-demo]').forEach(btn=>btn.onclick=()=>{if(!ready||!fixtures)return;requestId++;const c=fixtures.cases[Number(btn.dataset.demo)];fitAll();setFix({lon:c.lon_lat[0],lat:c.lon_lat[1],accuracy:c.accuracy_m,timestamp:Date.now()},true);info.close();});
+const info=$('infoDialog');$('openInfo').onclick=()=>info.showModal();$('closeInfo').onclick=()=>info.close();$('clearPosition').onclick=()=>{resetPosition();info.close();};document.querySelectorAll('[data-demo]').forEach(btn=>btn.onclick=()=>{if(!ready||!fixtures)return;cancelGPSRequest();requestId++;const c=fixtures.cases[Number(btn.dataset.demo)];fitAll();setFix({lon:c.lon_lat[0],lat:c.lon_lat[1],accuracy:c.accuracy_m,timestamp:Date.now()},true);info.close();});
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('install').hidden=false;});
 $('install').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true;};
 window.addEventListener('appinstalled',()=>$('install').hidden=true);
+const companion=mountCompanion({
+ zones:()=>data?.zones,
+ requestGPS:requestGPSPosition,
+ cancelGPS:()=>{if(requesting){cancelGPSRequest();requestId++;gpsError('GPS-begäran avbruten.');}},
+ captureGPS:()=>{if(!ready||requesting)throw Error('Kartan eller GPS är inte redo.');return captureGPS(fix,data.zones,Date.now(),simulation);},
+ captureManual:()=>{if(!ready)throw Error('Kartan är inte tillgänglig.');return manualPosition(cx,cy);},
+ showPlace:(p,center=false)=>{savedPlace=p;if(p&&center&&ready){const xy=project(p.lon,p.lat);if(xy){[cx,cy]=xy;zoom=Math.max(fitZoom*2.7,.035);manualView=true;$('mapCaption').textContent='Sparad plats – inte aktuell GPS';}}scheduleDraw();},
+ pickMode:on=>{$('placeReticle').hidden=!on;$('pickToolbar').hidden=!on;if(on)$('mapCaption').textContent='Välj manuell kartpunkt';}
+});
 async function init(){
  try{
    const [a,b]=await Promise.all([fetch('./map-data.json'),fetch('./testfall-v1.json')]);if(!a.ok||!b.ok)throw Error('Kartdata ej tillgänglig');
    [data,fixtures]=await Promise.all([a.json(),b.json()]);
    if(data.version!=='MASA-2027-FYRA-V1.0'||data.source_sha256!=='a9097fc647d61d6dae55242d8b055d3e0068d44aea108de349939061c7824847')throw Error('Okänd kartversion');
-   buildPaths();terrain=new Image();terrain.onload=scheduleDraw;terrain.src='./terrain.webp';ready=true;resize();fitAll();$('mapLoading').hidden=true;$('gps').disabled=false;
+   buildPaths();terrain=new Image();terrain.onload=scheduleDraw;terrain.src='./terrain.webp';ready=true;resize();fitAll();$('mapLoading').hidden=true;$('gps').disabled=false;companion.mapReady();
  }catch(e){loadError=true;$('mapLoading').textContent='Kartan kunde inte läsas. Ladda om sidan.';renderStatus('unknown','Kartdata saknas. Prova att ladda om sidan.');}
  if('serviceWorker' in navigator&&window.isSecureContext){
-   try{await navigator.serviceWorker.register('./sw.js');$('offlineInfo').textContent='Offlinecache för kartan förbereds. Första gången behövs internet.';navigator.serviceWorker.ready.then(()=>{$('offlineInfo').textContent='Kartans statiska filer är cachelagda. GPS kan fungera utan internet, men telefonen kan behöva längre tid för en ny fix.';});}catch{$('offlineInfo').textContent='Offlineläge stöds inte i denna vy. Använd kartan med internet.';}
+   try{const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});$('offlineInfo').textContent='Offlinecache för kartan förbereds. Första gången behövs internet.';const notice=()=>{$('offlineInfo').textContent=registration.waiting?'Ny appversion redo. Spara och säkerhetskopiera lokala noteringar, stäng alla fältkartflikar och öppna igen.':'Kartans statiska filer är cachelagda. Lokala fynd finns separat i IndexedDB. GPS kan behöva längre tid utan internet.';};navigator.serviceWorker.ready.then(notice);registration.addEventListener('updatefound',()=>registration.installing?.addEventListener('statechange',()=>{if(registration.waiting)notice();}));if(registration.waiting)notice();}catch{$('offlineInfo').textContent='Offlineläge stöds inte i denna vy. Använd kartan med internet.';}
  }else $('offlineInfo').textContent='Offlinecache stöds inte i denna webbläsarvy.';
 }
 init();
