@@ -17,13 +17,13 @@ Varje manuellt godkänd rad: `id` (opakt lokalt publikt ID, ej privat referens),
 
 ## Kartregistrering
 
-Båda kartbilderna är 1800×1919 px, från samma ursprungliga EPSG:3006-renderare med identiskt utsnitt, gräns, terräng, vattendrag, vägar och skalstock/kompass. Endast samtliga orts-, plats- och landskapsnamn med deras annoteringar och platsmarkörer slås av. `publicMapPoint` anges **redan i bildens SVG-viewBox**, x åt höger, y nedåt. Ingen GPS-konvertering körs i webbläsaren. Originalrenderarens exakta affine registrering för godkända EPSG:3006-koordinater (E,N):
+Den namnsatta kartan topografi-2027.webp är en bearbetning av Lantmäteriets Kartutskrift (© Lantmäteriet, CC BY 4.0), utskuren längs MASA-2027-FYRA-V1.0 och färgsatt per delområde. Den namnlösa kartan behåller tidigare underlag. Båda är nordorienterade med samma 1800×1919 bildkoordinater. `publicMapPoint` anges **redan i bildens SVG-viewBox**, x åt höger, y nedåt. Ingen GPS-konvertering körs i webbläsaren. Originalrenderarens exakta affine registrering för godkända EPSG:3006-koordinater (E,N):
 
 - E min 370989.99999999994 → x 0.8699149417880108; E max 401370.19526585686 → x 1799.130085058212.
 - N min 6200169.999999996 → y 1919; N max 6232589.999999999 → y 0.
 - linjär interpolation till kartpixel inom den faktiska axelytan (liten horisontell marginal p.g.a. equal aspect). Kartans mitt → (900,959.5). Projektversionen får inte bytas utan ny registreringskontroll.
 
-Inga nya externa anrop eller kartdetaljer. Kartkrediterna ligger kvar i båda vyerna. Källrenderarens namnsatta output reproducerades byteidentiskt mot den tidigare publicerade kartan. Den namnlösa varianten genererades från samma lager genom att inte rita orter, geografiska textetiketter och besöksplatser.
+Kartans projicerade rutnät har registrerats med 1919 / 32420 pixlar per meter och 0,869915 pixlars vänstermarginal. Kartbilderna ligger lokalt på webbplatsen.
 
 ## Visningsregler
 Startsidan är en enkel, namnsatt översikt. Bara godkända kartpunkter för faktiskt första verifierade fynd per art visas; senaste synliga årskrysset ringmarkeras och pulserar kort. Ingen kartlagerkontroll eller interaktiv artlista där. Fyndsidan innehåller samtliga verifierade publika poster som matchar filtren, med orter/platser, årskryss och övriga fynd påslagna som standard. Kartlagren styr bara kartans godkända punkter; resultatlistan visar alla matchande publika poster och anger om positionen inte visas. Artlistan sammanfattar filtrerade arter och synliga/filtrerade fyndantal, med interaktiva markeringar. Minskad rörelse lämnar en stilla ring på båda kartorna.

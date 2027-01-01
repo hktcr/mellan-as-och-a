@@ -33,7 +33,7 @@ const map=makeObservationMap($('f-pins'),(key,row)=>{
 const add=(tag,value,parent)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;};
 function renderPlaces(){
   mapImage.src=places.checked?mapImage.dataset.named:mapImage.dataset.unnamed;
-  mapImage.alt=places.checked?'Projektområdet med terräng, vägar, vatten, orter och besökspunkter.':'Samma projektområde med terräng, vägar och vatten, utan ortsnamn och besökspunkter.';
+  mapImage.alt=places.checked?'Topografisk karta med ortnamn, höjdkurvor, vägar och projektgräns.':'Samma projektområde med terräng, vägar och vatten, utan ortsnamn och besökspunkter.';
 }
 function apply(){
   if(!data)return;
