@@ -122,3 +122,5 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
 .year-card [hidden],[data-year-species][hidden],[data-year-list-message][hidden]{display:none!important}
 .year-card .progress-heading{flex-wrap:wrap}
 .year-card [data-year-count]{white-space:normal;overflow-wrap:anywhere}
+
+.credits details{display:inline-block;vertical-align:top;max-width:100%}.credits summary{cursor:pointer;padding:0 .8em;text-decoration:underline;text-underline-offset:3px}.credits details[open]{display:block;margin:.6rem auto;max-width:68ch}.credits details p{font:inherit;text-align:left;overflow-wrap:anywhere}.credits a:focus-visible,.credits summary:focus-visible{outline:2px solid currentColor}[data-year-status]:empty{display:none}

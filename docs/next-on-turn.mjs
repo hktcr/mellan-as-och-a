@@ -45,15 +45,15 @@ export function validateSnapshot(s) {
 export function visibleSnapshot(s,now=new Date()){
   s=validateSnapshot(s);const today=stockholmDay(now);
   if(!today.startsWith(String(PROJECT_YEAR)))return {candidates:[],hits:[],message:'Årsprojektet gäller 2027.'};
-  if(s.reason==='crosses-not-verified')return {candidates:[],hits:[],message:'Årets fullständiga artlista är inte verifierad för säker visning ännu. Inga tips visas.'};
-  if(s.reason==='source-use-unverified')return {candidates:[],hits:[],message:'Källans användningsvillkor behöver klarläggas innan tips visas.'};
+  if(s.reason==='crosses-not-verified')return {candidates:[],hits:[],message:'Inga tips ännu.'};
+  if(s.reason==='source-use-unverified')return {candidates:[],hits:[],message:'Inga tips ännu.'};
   // Never silently present yesterday's ranking as current. All data require the verified current checklist; hits also have their own expiration.
   const hits=s.hits.filter(h=>h.recognizedAt===null||(Date.parse(h.recognizedAt)<=+now&&+now<Date.parse(h.expiresAt)));
   if(s.generatedAt&&Date.parse(s.generatedAt)>+now)return {candidates:[],hits:[],message:'Tipsunderlaget har en framtida tidsstämpel.'};
   if(s.day&&s.day!==today)return {candidates:[],hits:[],message:'Dagsaktuella tips behöver räknas om. Senast beräknat '+s.day+'.'};
   if(s.validUntil&&+now>=Date.parse(s.validUntil))return {candidates:[],hits:[],message:'Årslistan behöver återverifieras. Inga aktuella tips visas.'};
   let message;
-  if(s.reason==='history-insufficient'||s.reason==='history-not-imported'||s.reason==='history-incomplete')message='Historiskt underlag räcker ännu inte. Inga tips visas.';
+  if(s.reason==='history-insufficient'||s.reason==='history-not-imported'||s.reason==='history-incomplete')message='Inga tips ännu.';
   else if(s.reason==='wrong-year')message='Årsprojektet gäller 2027.';
   else if(!s.candidates.length)message='Inga kvarvarande arter har tillräckligt historiskt stöd i perioden.';
   else message=(s.status==='limited'?'Begränsat historiskt underlag. ':'')+'Period: '+s.day+' – '+s.endDay+'. Relativa poäng, inte sannolikheter.';

@@ -7,7 +7,7 @@ loadPublicFinds('./data/finds.json').then(data=>{
   const points=visiblePoints(data.rows,{first:true,other:false});
   const latest=map.render(points);
   const message=data.status==='not-imported'
-    ? 'Inga verifierade publika årskryss har lagts in för 2027 ännu.'
+    ? 'Inga årskryss på kartan ännu.'
     : !latest ? 'Inga årskryss med visbar position ännu.'
     : `${countLabel(points.length,'synligt årskryss','synliga årskryss')}. Senaste: ${observationDescription(latest)}.`;
   status.textContent=message;

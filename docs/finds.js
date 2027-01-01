@@ -31,10 +31,10 @@ function apply(){
     map.bindButton(b,g.taxonId);
   }
   $('f-species-empty').hidden=groups.length>0;
-  $('f-species-empty').textContent=data.status==='not-imported'?'Inga verifierade publika arter att visa ännu.':'Inga arter i detta urval.';
+  $('f-species-empty').textContent=data.status==='not-imported'?'Inga publicerade fynd ännu.':'Inga arter i detta urval.';
   list.replaceChildren();
   $('f-count').textContent=countLabel(rows.length,'fynd','fynd');$('f-count').setAttribute('aria-live','polite');$('f-empty').hidden=rows.length>0;
-  $('f-empty').textContent=data.status==='not-imported'?'Inga verifierade publika fynd har lagts in för 2027 ännu.':data.rows.length?'Inga fynd i detta urval.':'Inga verifierade publika fynd för 2027.';
+  $('f-empty').textContent=data.status==='not-imported'?'Inga publicerade fynd ännu.':data.rows.length?'Inga fynd i detta urval.':'Inga verifierade publika fynd för 2027.';
   $('f-map-status').textContent=latest?`${countLabel(points.length,'synlig punkt','synliga punkter')}. Senaste: ${observationDescription(latest)}.`:rows.length?'Inga synliga fynd i valda kartlager eller urvalet saknar visbara positioner.':'Inga synliga punkter.';
   for(const r of [...rows].reverse()){
     const a=add('article','',list);a.className='found-item';

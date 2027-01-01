@@ -30,10 +30,10 @@ function mount(){
       $('percent').textContent=p.percent+' % av målet';
       $('status').textContent='Verifierad till och med '+new Intl.DateTimeFormat('sv-SE',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(new Date(p.verifiedAt))+'. Senare fynd kan tillkomma.';
     }else{
-      count.textContent=p.state==='prestart'?'Ej startat':'Ej verifierad';
+      count.textContent=p.state==='prestart'?'Ej startat':'Antal saknas';
       track.removeAttribute('aria-valuenow');track.removeAttribute('aria-valuetext');$('fill').style.width='';
       $('percent').textContent='Mål: '+GOAL+' arter';
-      $('status').textContent=p.state==='prestart'?'Projektåret börjar 1 januari 2027.':'Årslistans fullständighet är ännu inte verifierad. Antalet är okänt.';
+      $('status').textContent=p.state==='prestart'?'Projektåret börjar 1 januari 2027.':'';
     }
     track.hidden=!verified;ticks.hidden=!verified;
     if(list){
@@ -41,7 +41,7 @@ function mount(){
       for(const r of p.species){const li=document.createElement('li');li.textContent=r.name;list.append(li);}
       list.hidden=!verified||!p.species.length;
     }
-    if(msg){msg.hidden=verified&&p.species.length>0;msg.textContent=verified?'Inga årsarter i den verifierade listan vid kontrolltillfället.':p.state==='prestart'?'Projektåret börjar 1 januari 2027.':'Inga slutsatser om antalet arter kan dras innan årslistan verifierats.';}
+    if(msg){msg.hidden=!verified||p.species.length>0;msg.textContent=verified?'Inga arter ännu.':p.state==='prestart'?'Projektåret börjar 1 januari 2027.':'Inga slutsatser om antalet arter kan dras innan årslistan verifierats.';}
   }
   let current=null,seq=0;render(yearProgress(null));
   async function refresh(){const n=++seq;try{const res=await fetch(new URL('./data/species.json',import.meta.url),{cache:'no-store',credentials:'same-origin'});if(!res.ok)throw Error('Årslista saknas');const data=await res.json();if(n!==seq)return;current=data;render(yearProgress(current));}catch{if(n!==seq)return;current=null;render(yearProgress(null));}}
