@@ -124,3 +124,25 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
 .year-card [data-year-count]{white-space:normal;overflow-wrap:anywhere}
 
 .credits details{display:inline-block;vertical-align:top;max-width:100%}.credits summary{cursor:pointer;padding:0 .8em;text-decoration:underline;text-underline-offset:3px}.credits details[open]{display:block;margin:.6rem auto;max-width:68ch}.credits details p{font:inherit;text-align:left;overflow-wrap:anywhere}.credits a:focus-visible,.credits summary:focus-visible{outline:2px solid currentColor}[data-year-status]:empty{display:none}
+
+/* Fyndkarta */
+.finds-page.extra{margin-top:1.3rem}
+.finds-page h1{text-align:center;text-transform:uppercase;letter-spacing:.12em;font:400 clamp(21px,2.6vw,36px)/1.35 Arial,sans-serif;margin:0}
+.find-actions{position:relative;display:flex;justify-content:center;align-items:center;gap:24px;margin:5px auto 14px;color:#444e46;font:13px system-ui}
+.find-actions .map-list-toggle,#f-menu summary{display:flex;align-items:center;min-height:44px;padding:0;margin:0;cursor:pointer;background:none;color:inherit;list-style:none;border:0}
+#f-menu summary::-webkit-details-marker{display:none}
+#f-menu summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);margin-left:9px}
+#f-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#f-active:not(:empty){color:#275638;font-weight:600;margin-left:.25rem}
+.f-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:12;width:min(510px,100%);box-sizing:border-box;background:white;box-shadow:0 8px 30px #12251820;border-radius:10px;padding:20px 24px;max-height:70dvh;overflow:auto}
+.f-dropdown .gallery-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:0 0 18px}
+.f-dropdown .gallery-filter label:first-child{grid-column:1/-1}
+.f-dropdown .gallery-filter :is(input,select){box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:0;border-radius:0;border-bottom:1px solid #ced6ce;padding:8px 0;background:white;font:14px system-ui}
+.f-buttons{display:flex;justify-content:space-between;border-top:1px solid #e6eae6;padding-top:12px}
+.f-buttons button{background:none;color:#285433;padding:8px 0;border:0;font:inherit;cursor:pointer}
+#f-done{background:#2b5236;color:white;border-radius:5px;padding:8px 13px}
+#f-menu :focus-visible{outline:2px solid #527043;outline-offset:2px}
+.finds-page .map-detail:empty,.finds-page #f-count[hidden]{display:none}
+.find-layout:has(#f-count[hidden]){grid-template-columns:1fr;max-width:680px;margin:auto;gap:0;text-align:center}
+.finds-page #f-empty{color:#626962;font-size:14px}
+@media(max-width:600px){.f-dropdown{padding:14px 16px}.f-dropdown .gallery-filter :is(input,select){font-size:16px}.f-dropdown .gallery-filter{gap:12px}.find-actions{gap:16px}.f-dropdown .map-layers{gap:0 12px}}

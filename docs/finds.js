@@ -5,6 +5,27 @@ const $=id=>document.getElementById(id);
 const list=$('f-list'),fields=['f-species','f-from','f-to','f-municipality','f-zone'].map($);
 const places=$('f-places'),first=$('f-first'),other=$('f-other'),listToggle=$('f-species-toggle'),panel=$('f-species-panel'),speciesList=$('f-species-list'),mapImage=$('f-map-image');
 let data=null;
+const menu=$('f-menu'),summary=menu.querySelector('summary');
+function closeMenu(){menu.open=false;summary.focus({preventScroll:true})}
+function indicate(){
+  const n=fields.filter(f=>f.value.trim()).length+[places,first,other].filter(f=>!f.checked).length;
+  $('f-active').textContent=n?' · '+n+' val':'';
+}
+menu.addEventListener('input',indicate);
+menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'||(e.key==='Enter'&&e.target===fields[0])){e.preventDefault();closeMenu()}
+});
+for(const type of ['click','focusin'])document.addEventListener(type,e=>{
+  if(menu.open&&!menu.contains(e.target))menu.open=false;
+});
+$('f-done').onclick=closeMenu;
+$('f-reset').onclick=()=>{
+  fields.forEach(f=>f.value='');
+  for(const layer of [places,first,other])layer.checked=true;
+  if(data)map.clear();
+  renderPlaces();indicate();apply();
+};
+indicate();
 const map=makeObservationMap($('f-pins'),(key,row)=>{
   const species=key?data?.rows.find(r=>r.taxonId===key):null;
   $('f-detail').textContent=species?`${row?observationDescription(row):species.name}. ${countLabel(map.pointsFor(key).length,'synlig punkt','synliga punkter')}.`:'';
@@ -33,9 +54,10 @@ function apply(){
   $('f-species-empty').hidden=groups.length>0;
   $('f-species-empty').textContent=data.status==='not-imported'?'Inga publicerade fynd ännu.':'Inga arter i detta urval.';
   list.replaceChildren();
+  $('f-count').hidden=!rows.length;
   $('f-count').textContent=countLabel(rows.length,'fynd','fynd');$('f-count').setAttribute('aria-live','polite');$('f-empty').hidden=rows.length>0;
   $('f-empty').textContent=data.status==='not-imported'?'Inga publicerade fynd ännu.':data.rows.length?'Inga fynd i detta urval.':'Inga verifierade publika fynd för 2027.';
-  $('f-map-status').textContent=latest?`${countLabel(points.length,'synlig punkt','synliga punkter')}. Senaste: ${observationDescription(latest)}.`:rows.length?'Inga synliga fynd i valda kartlager eller urvalet saknar visbara positioner.':'Inga synliga punkter.';
+  $('f-map-status').textContent=latest?`${countLabel(points.length,'synlig punkt','synliga punkter')}. Senaste: ${observationDescription(latest)}.`:rows.length?'Inga synliga fynd i valda kartlager eller urvalet saknar visbara positioner.':'';
   for(const r of [...rows].reverse()){
     const a=add('article','',list);a.className='found-item';
     const h=add('h3','',a),b=add('button',r.name,h);b.type='button';b.className='map-species-button found-select';map.bindButton(b,r.taxonId,r);
