@@ -64,8 +64,8 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
 /* Public observation map: accessible controls, independent place and find layers. */
 .map-layers{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .85rem;border:0;padding:0;margin:0 0 .55rem;font-size:.85rem;min-width:0}
 .map-layers legend{font-weight:600;color:var(--green-dark);padding:0;margin-bottom:.25rem}
-.map-layers label{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;cursor:pointer}
-.map-layers input{width:17px;height:17px;accent-color:var(--green);margin:0}
+.map-layers label{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+.map-layers input{width:17px;height:17px;flex:none;accent-color:var(--green);margin:0}
 .pin-key{width:11px;height:11px;display:inline-block;flex:none;background:#2f6b4c;border:1px solid #234c37;border-radius:50%}
 .pin-key.key-other{background:#ad5525;border-color:#803c17;border-radius:0;transform:rotate(45deg);width:9px;height:9px}
 .map-list-toggle,.map-species-button{font:inherit;cursor:pointer;color:var(--green-dark);background:#fff;border:1px solid #aebdaf;border-radius:4px;padding:.45rem .65rem;min-height:36px;text-align:left}
@@ -95,7 +95,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
 .observation-pin.is-highlighted .pin-mark{stroke:#fff;stroke-width:7}
 .observation-pin.is-highlighted .pin-focus{opacity:.8;stroke:#264b36;stroke-width:4}
 .found-select{width:auto;background:transparent;border:0;padding:0 .2rem;color:var(--green-dark);min-height:35px}
-@media(max-width:650px){.map-layers{gap:.25rem .65rem}.map-layers label,.map-list-toggle{min-height:44px}.map-list-toggle{margin-left:0}.map-species-button{min-height:44px}.map-species-list{grid-template-columns:1fr;max-height:6rem}}
+@media(max-width:650px){.map-layers{gap:.25rem .65rem}.map-layers label,.map-list-toggle{min-height:44px}.map-layers .map-list-toggle{flex:0 0 100%;margin:0;text-align:center}.map-species-button{min-height:44px}.map-species-list{grid-template-columns:1fr;max-height:6rem}}
 @media(prefers-reduced-motion:reduce){.pin-pulse{animation:none;opacity:0}}
 /* The home map is a quiet overview: no interactive marker controls. */
 #home-pins .observation-pin{cursor:default;pointer-events:none}
