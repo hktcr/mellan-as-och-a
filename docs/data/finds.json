@@ -337,10 +337,16 @@
       "yearFirst": true,
       "verified": true,
       "visibility": "public",
-      "positionApproved": false,
-      "publicMapPoint": null,
-      "municipality": "",
-      "zones": []
+      "positionApproved": true,
+      "publicMapPoint": [
+        322,
+        531
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Backadal, Kärrarp (ungefärlig lokalmarkering)"
     },
     {
       "id": "p27-020",
@@ -351,10 +357,16 @@
       "yearFirst": true,
       "verified": true,
       "visibility": "public",
-      "positionApproved": false,
-      "publicMapPoint": null,
-      "municipality": "",
-      "zones": []
+      "positionApproved": true,
+      "publicMapPoint": [
+        322,
+        531
+      ],
+      "municipality": "Åstorp",
+      "zones": [
+        "a"
+      ],
+      "locality": "Backadal, Kärrarp (ungefärlig lokalmarkering)"
     }
   ]
 }
