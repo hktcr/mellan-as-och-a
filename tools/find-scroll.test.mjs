@@ -28,9 +28,9 @@ const card=id=>D('f-list').children.find(x=>x.dataset.find===id);
 function scrollTo(id){const x=card(id).getBoundingClientRect();D('f-list').scrollTop+=((x.top+x.bottom)/2-220);D('f-list').fire('scroll');flush();}
 test('actual finds module: initial, scroll, exact map selection, keyboard focus, layers and empty filter',async()=>{
  await import('../docs/finds.js?synthetic-test');await new Promise(r=>setImmediate(r));
- assert.equal(D('f-scroll-wrap').hidden,false);assert.equal(active(),'d');assert.deepEqual(pulse(),[]);assert.match(D('f-detail').textContent,/Position visas inte/);
+ assert.equal(D('f-scroll-wrap').hidden,false);assert.equal(active(),'d');assert.deepEqual(pulse(),[]);assert.match(D('f-detail').textContent,/Position visas inte/);card('c').querySelector('button').fire('pointerenter');assert.deepEqual(pulse(),[]);
  scrollTo('c');assert.equal(active(),'c');assert.deepEqual(pulse(),['c']);assert.equal(card('c').querySelector('button').attrs.get('aria-current'),'true');
- D('f-pins').children.find(x=>x.attrs.get('data-find')==='b').fire('click');assert.equal(active(),'b');assert.deepEqual(pulse(),['b']);
+ D('f-pins').children.find(x=>x.attrs.get('data-find')==='b').fire('click');assert.equal(active(),'b');assert.deepEqual(pulse(),['b']);card('a').querySelector('button').fire('pointerenter');assert.deepEqual(pulse(),['b']);
  card('a').querySelector('button').fire('focus');assert.equal(active(),'a');assert.deepEqual(pulse(),['a']);scrollTo('c');assert.deepEqual(pulse(),['c']);
  D('f-first').checked=false;D('f-first').fire('change');assert.equal(active(),'c');assert.deepEqual(pulse(),[]);assert.match(D('f-detail').textContent,/dold i valt kartlager/);
  D('f-species').value='alfa';D('f-species').fire('input');assert.equal(active(),'b');assert.deepEqual(pulse(),['b']);assert.equal(D('f-count').textContent,'2 fynd');

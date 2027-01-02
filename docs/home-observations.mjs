@@ -1,6 +1,6 @@
 import {loadPublicFinds,visiblePoints,countLabel} from './observation-core.mjs';
 import {recentYearTickIds} from './spotlight-core.mjs';
-import {makeObservationMap,observationDescription} from './map-observations.mjs?v=spotlight01';
+import {makeObservationMap,observationDescription} from './map-observations.mjs?v=spotlight02';
 const pins=document.getElementById('home-pins');
 const status=document.getElementById('home-map-status');
 const map=makeObservationMap(pins,null,{interactive:false});

@@ -1,5 +1,5 @@
 import {loadPublicFinds,filterFinds,countLabel,formattedDate,visiblePoints,groupSpecies} from './observation-core.mjs';
-import {makeObservationMap,observationDescription} from './map-observations.mjs?v=spotlight01';
+import {makeObservationMap,observationDescription} from './map-observations.mjs?v=spotlight02';
 import {closestToSpotlight} from './spotlight-core.mjs';
 
 const $=id=>document.getElementById(id);
@@ -30,7 +30,7 @@ function padList(){if(!cards.length||scrollWrap.hidden)return;const half=list.cl
 function centerRow(row){
   const a=cards.find(x=>x.dataset.find===row.id);if(!a)return;
   const rect=a.getBoundingClientRect();const top=list.scrollTop+(rect.top+rect.bottom)/2-focusY();
-  list.scrollTop=Math.max(0,top);activate(row);
+  list.scrollTop=Math.max(0,top);map.setSpotlight(row,{fromScroll:true});activate(row,{setMap:false});
 }
 list.addEventListener('scroll',queueSpotlight,{passive:true});
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{padList();if(activeId&&currentRows.has(activeId))centerRow(currentRows.get(activeId));});observer.observe(list);}else window.addEventListener('resize',()=>{padList();queueSpotlight()});

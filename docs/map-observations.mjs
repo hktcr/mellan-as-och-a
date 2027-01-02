@@ -7,13 +7,15 @@ export function makeObservationMap(svg, onSelect, {interactive=true}={}) {
   let selected=null, hovered=null, focused=null, spotlight=null, rows=[], pins=[], recent=new Set();
   const buttons=new Set();
   function highlight(){
-    const key=hovered??focused??selected??spotlight;
-    const anyVisible=pins.some(({r})=>matchesTarget(r,key));
+    const committed=selected??spotlight;
+    const key=hovered??focused??committed;
+    const anyVisible=pins.some(({r})=>matchesTarget(r,key)||matchesTarget(r,committed));
     svg.classList.toggle('has-highlight',anyVisible);
     for(const {g,r} of pins){
       const active=matchesTarget(r,key);
-      g.classList.toggle('is-highlighted',active);
-      g.classList.toggle('pin-pulsing',interactive?active:recent.has(r.id));
+      g.classList.toggle('is-highlighted',active||matchesTarget(r,committed));
+      // Hover/focus may emphasize an art, but only the actual selected or spotlighted find pulses.
+      g.classList.toggle('pin-pulsing',interactive?matchesTarget(r,committed):recent.has(r.id));
       if(interactive)g.setAttribute('aria-pressed',String(matchesTarget(r,selected??spotlight)));
     }
     for(const {b,target} of buttons){
@@ -35,10 +37,12 @@ export function makeObservationMap(svg, onSelect, {interactive=true}={}) {
     if(fromScroll&&!sameTarget(target,spotlight)){selected=hovered=focused=null;}
     spotlight=target;highlight();
   }
-  function bind(el,key,row=null){
+  function bind(el,key,row=null,{hover=true}={}){
     const target=targetFor(key,row);
-    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hovered=target;highlight();}});
-    el.addEventListener('pointerleave',()=>{if(sameTarget(hovered,target))hovered=null;highlight();});
+    if(hover){
+      el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hovered=target;highlight();}});
+      el.addEventListener('pointerleave',()=>{if(sameTarget(hovered,target))hovered=null;highlight();});
+    }
     el.addEventListener('focus',()=>{if(el.matches(':focus-visible')){focused=target;hovered=null;highlight();}});
     el.addEventListener('blur',()=>{if(sameTarget(focused,target))focused=null;highlight();});
     el.addEventListener('click',()=>select(key,row));
@@ -60,6 +64,6 @@ export function makeObservationMap(svg, onSelect, {interactive=true}={}) {
     highlight();return newest;
   }
   function resetButtons(){buttons.clear();hovered=focused=null;highlight();}
-  function bindButton(b,key,row=null){b.dataset.taxon=key;if(row)b.dataset.find=row.id;buttons.add({b,target:targetFor(key,row)});bind(b,key,row);highlight();}
+  function bindButton(b,key,row=null){b.dataset.taxon=key;if(row)b.dataset.find=row.id;buttons.add({b,target:targetFor(key,row)});bind(b,key,row,{hover:!row});highlight();}
   return {render,bindButton,resetButtons,clear,setSpotlight,selected:()=>selected?.taxonId??null,pointsFor:key=>rows.filter(r=>r.taxonId===key)};
 }
