@@ -174,3 +174,19 @@ input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid
 .has-highlight .observation-pin:not(.is-highlighted){opacity:.42}
 @media(max-width:850px){.finds-page .find-layout{grid-template-columns:1fr;gap:14px}.finds-page .find-map-column{position:static}.finds-page .find-map{width:min(100%,calc(36vh * 1800 / 1919));width:min(100%,calc(36dvh * 1800 / 1919));margin-inline:auto}#f-list{height:43vh;height:43dvh;min-height:200px;max-height:420px}.find-spotlight{height:90px}.finds-page .found-item{min-height:84px;padding:8px 10px}.finds-page .found-item .found-select{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.observation-pin.pin-pulsing .pin-pulse{animation:none;opacity:0}.finds-page .found-item{transition:none}}
+
+/* Fyndkarta: group size reflects visible records on an exact approved local marker.
+   Map and overlay share one transformed frame, preserving pixel registration. */
+.finds-page .find-map{overflow:hidden;isolation:isolate}
+.find-map-content{position:relative;width:100%;transform-origin:0 0;transform:translate(var(--map-x,0%),var(--map-y,0%)) scale(var(--map-zoom,1));transition:transform 560ms cubic-bezier(.22,.75,.22,1);will-change:transform}
+.find-map-content .pin-size{transform-origin:0 0;transform:scale(var(--pin-counter-scale,1));transition:transform 560ms cubic-bezier(.22,.75,.22,1)}
+.find-map-settings{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 6px;font-size:.81rem;color:#59635c}
+.follow-control{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;color:#234c37;font-weight:650;white-space:nowrap}
+.follow-control input{width:18px;height:18px;accent-color:#2b5a2b;margin:0;flex:none}
+.follow-control input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.map-size-hint{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;white-space:nowrap}
+.map-size-hint i{display:inline-block;width:7px;height:7px;background:#dc2626;border-radius:50%;flex:none}
+.map-size-hint i+i{width:13px;height:13px;margin-right:2px}
+.map-zoom-note{font-size:.77rem;line-height:1.35;color:#657067;margin:5px 0 2px}
+@media(max-width:500px){.find-map-settings{justify-content:center;gap:0 12px}.follow-control{min-height:44px}.map-size-hint{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){.find-map-content,.find-map-content .pin-size{transition:none}}

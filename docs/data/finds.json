@@ -13,10 +13,14 @@
       "yearFirst": true,
       "verified": true,
       "visibility": "public",
-      "positionApproved": false,
-      "publicMapPoint": null,
-      "municipality": "",
-      "zones": []
+      "positionApproved": true,
+      "publicMapPoint": [
+        446,
+        576
+      ],
+      "municipality": "Åstorp",
+      "zones": [],
+      "locality": "Kvidinge (generell lokalmarkering)"
     },
     {
       "id": "p27-002",
@@ -27,10 +31,14 @@
       "yearFirst": true,
       "verified": true,
       "visibility": "public",
-      "positionApproved": false,
-      "publicMapPoint": null,
-      "municipality": "",
-      "zones": []
+      "positionApproved": true,
+      "publicMapPoint": [
+        446,
+        576
+      ],
+      "municipality": "Åstorp",
+      "zones": [],
+      "locality": "Kvidinge (generell lokalmarkering)"
     },
     {
       "id": "p27-003",
@@ -41,10 +49,14 @@
       "yearFirst": true,
       "verified": true,
       "visibility": "public",
-      "positionApproved": false,
-      "publicMapPoint": null,
-      "municipality": "",
-      "zones": []
+      "positionApproved": true,
+      "publicMapPoint": [
+        446,
+        576
+      ],
+      "municipality": "Åstorp",
+      "zones": [],
+      "locality": "Kvidinge (generell lokalmarkering)"
     },
     {
       "id": "p27-004",
@@ -55,10 +67,14 @@
       "yearFirst": true,
       "verified": true,
       "visibility": "public",
-      "positionApproved": false,
-      "publicMapPoint": null,
-      "municipality": "",
-      "zones": []
+      "positionApproved": true,
+      "publicMapPoint": [
+        446,
+        576
+      ],
+      "municipality": "Åstorp",
+      "zones": [],
+      "locality": "Kvidinge (generell lokalmarkering)"
     },
     {
       "id": "p27-005",
